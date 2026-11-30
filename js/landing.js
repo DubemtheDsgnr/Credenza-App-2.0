@@ -116,11 +116,13 @@
     <a class="s-banner" href="#waec">${I("sparkle", "sm")} WAEC results can now be verified and stored in your wallet. <span>Learn more ${I("arrowR", "sm")}</span></a>
     <header class="s-nav" id="sNav"><div class="s-wrap s-nav-in">
       <a href="#home" class="s-logo"><img src="assets/logo.png" alt="Akowe Credenza"></a>
-      <nav aria-label="Website"><a href="#s-products" data-scroll>Products</a><a href="#s-app" data-scroll>Mobile app</a><a href="#s-schools" data-scroll>Schools</a><a href="#s-security" data-scroll>Security</a><a href="#s-faq" data-scroll>FAQ</a></nav>
+      <nav class="s-links" aria-label="Website"><a href="#s-how" data-scroll>How it works</a><a href="#s-products" data-scroll>Features</a><a href="#s-schools" data-scroll>Schools</a><a href="#s-app" data-scroll>Mobile app</a><a href="#s-faq" data-scroll>FAQ</a></nav>
       <div class="s-nav-cta">${st.session ? `<a class="s-btn" href="#dashboard">Dashboard ${I("right", "sm")}</a>` : `<a class="s-btn ghost" href="#login">Sign in</a><a class="s-btn" href="#signup">Get started ${I("right", "sm")}</a>`}</div>
     </div></header>
 
     <section class="s-hero ${powered() ? "on" : ""}" id="kHero">
+      <div class="h-dark">
+      <canvas class="s-ribbon" id="sRibbon" aria-hidden="true"></canvas>
       <div class="h-aura" aria-hidden="true"><i></i><i></i><i></i></div>
       ${powered() ? "" : `<div class="k-gate" id="kGate"><div class="kg-in">
           <span class="kg-brand">Akowe Credenza</span>
@@ -136,11 +138,12 @@
         <div class="h-copy">
           <p class="s-kicker"><span class="kd"></span> <b><span data-kcount="${inst}">0</span>+</b> institutions searchable on Credenza</p>
           <h1 class="s-h1">Academic credentials you can <span class="hl">trust<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 2, 197 10"/></svg></span>.</h1>
-          <p class="s-lead">Claim degrees, request WAEC results and share verified proof with any employer or school, all from one wallet.</p>
+          <p class="s-lead">Credenza is a digital wallet for your certificates. Claim your degree, get your WAEC result and send verified proof to any employer or school in one link.</p>
           <div class="s-ctas"><a class="s-btn lg" href="#${go}">Get started ${I("right", "sm")}</a><a class="s-btn lg ghost" href="#waec-certificate">${I("award", "sm")} Request WAEC certificate</a></div>
           <div class="h-proof">${["Free to start", "NDPR aligned", "Issuer signed records"].map((t) => `<span>${I("checkCircle", "sm")} ${t}</span>`).join("")}</div>
         </div>
         <div class="h-artwrap">${heroArt()}</div>
+      </div>
       </div>
       <div class="s-wrap s-showcase">
         <div class="s-browser"><div class="sb-bar"><i></i><i></i><i></i><span>credenza.akowe.app/dashboard</span></div>
@@ -154,12 +157,18 @@
       </div>
     </section>
 
-    <section class="s-logos" aria-label="Featured institutions in directory search"><div class="s-wrap">
-      <div class="s-logogrid" id="sLogoGrid">${N.schools.slice(0, 6).map((sc, i) => `<div class="s-lcell" data-slot="${i}"><span class="lg-item">${crest(sc)}<span class="lg-name">${esc(sc.name.replace(/,.*$/, ""))}</span></span></div>`).join("")}</div>
+    <section class="s-logos" aria-label="Institutions you can search on Credenza">
+      <p class="s-logos-h">Search records from <b>${inst}+ institutions</b> across Nigeria, including</p>
+      ${[N.schools.slice(0, 9), N.schools.slice(9)].map((row, r) => `<div class="lg-row ${r ? "rev" : ""}"><div class="lg-track">${[0, 1].map((dup) => row.map((sc) => `<span class="lg-item" ${dup ? 'aria-hidden="true"' : ""}>${crest(sc)}<span class="lg-name">${esc(sc.name)}</span></span>`).join("")).join("")}</div></div>`).join("")}
+    </section>
+
+    <section class="s-sec s-how" id="s-how"><div class="s-wrap">
+      <div class="s-center reveal-k"><p class="s-eyebrow">How it works</p><h2 class="s-h2"><span class="dark">Verified credentials in three simple steps.</span></h2></div>
+      <ol class="s-steps">${[["fileUser", "Create your free wallet", "Sign up with your email, then confirm who you are with your NIN. It takes about two minutes."], ["search", "Add your credentials", "Find your degree in the Akowe directory and claim it, or request your WAEC result and certificate."], ["shieldCheck", "Share verified proof", "Send one secure link. Employers and schools see the record and that it is genuine, no photocopies needed."]].map(([ic, t, d], i) => `<li class="reveal-k" style="--i:${i}"><span class="st-n">${i + 1}</span><span class="st-i">${I(ic)}</span><b>${t}</b><p>${d}</p></li>`).join("")}</ol>
     </div></section>
 
     <section class="s-sec" id="s-products"><div class="s-wrap">
-      <h2 class="s-h2 reveal-k"><span class="dark">One wallet for every credential.</span> <span class="tone">Store, claim, verify and share your academic records, with every step checked against the issuing institution.</span></h2>
+      <div class="reveal-k"><p class="s-eyebrow">Features</p><h2 class="s-h2"><span class="dark">Everything you need in one wallet.</span> <span class="tone">Each feature is checked against the institution that issued the record.</span></h2></div>
       <div class="s-bento">
         <article class="s-card c-claim reveal-k"><div class="sc-txt"><h3>Claim records from the Akowe directory</h3><p>Search with the name on your certificate and claim matching records in minutes.</p></div>${mockClaim(I)}<a class="sc-go" href="#${st.session ? "claim" : "signup"}">Claim a credential ${I("arrowR", "sm")}</a></article>
         <article class="s-card c-waec reveal-k"><div class="sc-txt"><h3>Request WAEC results and certificates</h3><p>Verified results land in your wallet. Certificate requests are tracked to completion.</p></div>${mockSlip(I)}<a class="sc-go" href="#waec">WAEC services ${I("arrowR", "sm")}</a></article>
@@ -208,15 +217,12 @@
       <div class="s-acc reveal-k">${FAQ.map(([q, a], i) => `<details ${i === 0 ? "open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
     </div></section>
 
-    <section class="s-cta"><div class="s-wrap s-ctagrid">
-      <div class="reveal-k"><h2 class="s-h2"><span class="dark">Ready to get started?</span> <span class="tone">Create a free wallet and claim your verified records today.</span></h2>
-        <div class="s-ctas"><a class="s-btn lg" href="#${go}">Create your wallet ${I("right", "sm")}</a><a class="s-btn lg ghost" href="#login">Sign in</a></div></div>
-      <div class="s-ctacards reveal-k">
-        <a class="s-mini" href="#${go}"><span class="sa-ic">${I("checkCircle")}</span><b>Free to start</b><p>No payment details needed to create a wallet and claim records.</p><span class="sa-go">Get started ${I("right", "sm")}</span></a>
-        <a class="s-mini" href="#waec-certificate"><span class="sa-ic">${I("award")}</span><b>No account? No problem</b><p>Request your WAEC certificate as a guest and get updates by email.</p><span class="sa-go">Request certificate ${I("right", "sm")}</span></a>
-      </div>
-      <form class="s-news reveal-k" id="kNews" novalidate><b>Stay in the loop</b><div class="kn-row"><input class="input" type="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email"><button class="s-btn" type="submit">Subscribe</button></div><p class="kn-msg" role="status" aria-live="polite"></p></form>
-    </div></section>
+    <section class="s-cta"><div class="s-cta-band reveal-k"><canvas class="s-burst" id="sBurst" aria-hidden="true"></canvas><div class="s-wrap s-cta-in">
+      <h2 class="s-cta-h">Your certificates, verified and ready to share.</h2>
+      <p>Create a free wallet today. No payment details needed.</p>
+      <div class="s-ctas"><a class="s-btn lg white" href="#${go}">Create your free wallet ${I("right", "sm")}</a><a class="s-btn lg line" href="#waec-certificate">${I("award", "sm")} Request WAEC certificate as a guest</a></div>
+      <form class="s-news" id="kNews" novalidate><b>Get product updates</b><div class="kn-row"><input class="input" type="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email"><button class="s-btn" type="submit">Subscribe</button></div><p class="kn-msg" role="status" aria-live="polite"></p></form>
+    </div></div></section>
 
     <footer class="s-foot"><div class="s-wrap">
       <div class="sf-top"><div><img src="assets/logo.png" alt="Akowe Credenza" class="sf-logo"><p>Part of the Akowe platform for credentialing and digital identity. Credenza adheres to NDPR standards for data security and privacy.</p></div>

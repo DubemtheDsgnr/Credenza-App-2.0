@@ -152,8 +152,6 @@
               <div class="sb-stats">${[["Akowe credentials", 4], ["External", 2], ["Verified", 6]].map(([t, n]) => `<div><small>${t}</small><b data-kcount="${n}">0</b></div>`).join("")}</div>
               <div class="sb-list">${[["BSc Industrial Mathematics", "Covenant University"], ["WAEC SSCE Result 2014", "WAEC"], ["Business Analytics Nanodegree", "Udacity"]].map(([t, i], k) => `<div style="--d:${k}"><span class="mk-av">${I("file", "sm")}</span><span><b>${t}</b><small>${i}</small></span><em>Verified</em></div>`).join("")}</div>
               <p class="sb-note">Sample data</p></div></div></div>
-        <figure class="s-phone p1"><img src="assets/app/dashboard-1.webp" alt="Credenza mobile app dashboard with WAEC Services and recent credentials" width="880" height="1912"></figure>
-        <figure class="s-phone p2"><img src="assets/app/dashboard-2.webp" alt="Credenza mobile app dashboard with a Claim Credentials card" width="880" height="1912"></figure>
       </div>
     </section>
 

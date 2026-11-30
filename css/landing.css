@@ -541,3 +541,10 @@ TYPE: Inter throughout, 300 to 700
   .lg-row { -webkit-mask-image: none; mask-image: none; }
   .lg-item[aria-hidden="true"] { display: none !important; }
 }
+
+/* hero content and product preview aligned to the nav edges (logo left, CTA right) */
+.s-hero .s-hero-in, .s-hero .s-showcase { width: calc(100% - 48px); max-width: 1440px; }
+.s-hero .s-hero-in { padding: 0 clamp(0px, 2vw, 24px); box-sizing: border-box; }
+.s-hero .s-showcase { padding: 0 0 20px; }
+.s-hero .sb-body { min-height: 0; }
+@media (max-width: 640px) { .s-hero .s-hero-in, .s-hero .s-showcase { width: calc(100% - 32px); } .s-hero .s-hero-in { padding: 0 4px; } }

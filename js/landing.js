@@ -24,6 +24,7 @@
     ["Who can see my credentials?", "Only you, unless you create a share link or make your career profile public. Share links can expire and your profile can be made private at any time."],
   ];
 
+  const powered = () => { try { return sessionStorage.getItem("kPowered") === "1"; } catch (e) { return false; } };
   function mapSVG() {
     const N = window.NGA;
     if (!N) return "";
@@ -52,21 +53,38 @@
     <div class="k-progress" id="kProgress" aria-hidden="true"></div>
     <header class="k-nav" id="kNav"><div class="k-nav-in">
       <a href="#home" class="k-logo"><img src="assets/logo.png" alt="Akowe Credenza"></a>
-      <nav aria-label="Website"><a href="#k-wallet" data-scroll>Product</a><a href="#k-schools" data-scroll>Schools</a><a href="#k-services" data-scroll>Services</a><a href="#k-security" data-scroll>Security</a><a href="#k-faq" data-scroll>FAQ</a></nav>
+      <nav aria-label="Website"><a href="#k-wallet" data-scroll>Product</a><a href="#k-app" data-scroll>Mobile app</a><a href="#k-schools" data-scroll>Schools</a><a href="#k-services" data-scroll>Services</a><a href="#k-security" data-scroll>Security</a><a href="#k-faq" data-scroll>FAQ</a></nav>
       <div class="k-nav-cta">${st.session ? `<a class="k-btn sm" href="#dashboard">Dashboard</a>` : `<a class="k-link" href="#login">Log in</a><a class="k-btn sm ghost" href="#signup">Sign up</a><a class="k-btn sm" href="#waec-certificate">Request WAEC</a>`}</div></div></header>
 
-    <section class="k-hero" id="kHero">
+    <section class="k-hero ${powered() ? "on" : ""}" id="kHero">
       <canvas class="k-stars" id="kStars" aria-hidden="true"></canvas><div class="k-spot" aria-hidden="true"></div>
+      ${powered() ? "" : `<div class="k-gate" id="kGate">
+        <div class="kg-in">
+          <span class="kg-brand">Akowe Credenza</span>
+          <button class="kg-power" id="kPower" aria-label="Power on and verify credentials">
+            <svg class="kg-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="kg-track"/><circle cx="60" cy="60" r="54" class="kg-prog" pathLength="1"/></svg>
+            <svg class="kg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></svg>
+            <svg class="kg-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </button>
+          <p class="kg-title" id="kGateTitle">Tap the power button<br>to verify credentials</p>
+          <p class="kg-status" id="kGateStatus" role="status" aria-live="polite">Press to begin</p>
+          <button class="kg-skip" data-kskip>Skip intro</button>
+        </div>
+      </div>`}
       <div class="k-hero-in">
         <a class="k-chip" href="#k-schools" data-scroll><span class="dot"></span>New: find your school on the map ${I("arrowR", "sm")}</a>
         <h1 class="k-h1"><span class="w">The</span> <span class="w">home</span> <span class="w">for</span> <span class="w">verified</span><br><span class="w">academic</span> <span class="w grad">credentials</span></h1>
-        <p class="k-sub">Store, claim and share degrees, WAEC results and certificates. Employers and institutions confirm authenticity in a single click.</p>
-        <div class="k-ctas"><a class="k-btn lg light" href="#${go}">Get started ${I("arrowR", "sm")}</a><a class="k-btn lg outline" href="#k-verify" data-scroll>See how verification works</a></div>
+        <p class="k-sub">Store, claim and share degrees, WAEC results and certificates on the web and on your phone. Employers and institutions confirm authenticity in a single click.</p>
+        <div class="k-ctas"><a class="k-btn lg light" href="#${go}">Get started ${I("arrowR", "sm")}</a><a class="k-btn lg outline" href="#k-app" data-scroll>See the mobile app</a></div>
       </div>
-      <div class="k-console reveal-k" aria-label="Sample Credenza wallet overview" role="img">
-        <div class="kc-top"><div><small>CREDENTIALS VERIFIED · SAMPLE DATA</small><b><span data-kcount="1284">0</span></b></div><div class="kc-pill">${I("cal", "sm")} Last 12 months</div></div>
-        <div class="kc-tiles">${[["grad", "Degrees", 642], ["award", "WAEC results", 388], ["scroll", "Certificates", 191], ["file", "Transcripts", 63]].map(([ic, t, n]) => `<div><span class="kc-ic">${I(ic, "sm")}</span><small>${t}</small><b data-kcount="${n}">0</b></div>`).join("")}</div>
-        <div class="kc-chart"><svg viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="kcg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#12b5b0" stop-opacity=".45"/><stop offset="1" stop-color="#12b5b0" stop-opacity="0"/></linearGradient></defs><path class="kc-area" d="M0 100 C60 92 90 70 140 74 S230 40 290 52 S380 20 440 30 S540 8 600 12 V120 H0Z" fill="url(#kcg)"/><path class="kc-line" pathLength="1" d="M0 100 C60 92 90 70 140 74 S230 40 290 52 S380 20 440 30 S540 8 600 12"/></svg></div>
+      <div class="k-stage">
+        <div class="k-console" aria-label="Sample Credenza wallet overview on the web" role="img">
+          <div class="kc-top"><div><small>CREDENTIALS VERIFIED · SAMPLE DATA</small><b><span data-kcount="1284">0</span></b></div><div class="kc-pill">${I("cal", "sm")} Last 12 months</div></div>
+          <div class="kc-tiles">${[["grad", "Degrees", 642], ["award", "WAEC results", 388], ["scroll", "Certificates", 191], ["file", "Transcripts", 63]].map(([ic, t, n]) => `<div><span class="kc-ic">${I(ic, "sm")}</span><small>${t}</small><b data-kcount="${n}">0</b></div>`).join("")}</div>
+          <div class="kc-chart"><svg viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="kcg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#12b5b0" stop-opacity=".45"/><stop offset="1" stop-color="#12b5b0" stop-opacity="0"/></linearGradient></defs><path class="kc-area" d="M0 100 C60 92 90 70 140 74 S230 40 290 52 S380 20 440 30 S540 8 600 12 V120 H0Z" fill="url(#kcg)"/><path class="kc-line" pathLength="1" d="M0 100 C60 92 90 70 140 74 S230 40 290 52 S380 20 440 30 S540 8 600 12"/></svg></div>
+        </div>
+        <figure class="k-phone p1"><img src="assets/app/dashboard-1.webp" alt="Credenza mobile app dashboard with WAEC Services and recent credentials" width="880" height="1912"></figure>
+        <figure class="k-phone p2"><img src="assets/app/dashboard-2.webp" alt="Credenza mobile app dashboard with a Claim Credentials card" width="880" height="1912"></figure>
       </div>
     </section>
 
@@ -74,6 +92,18 @@
       <div class="k-head c reveal-k"><h2 class="k-h2">One wallet for every<br>academic journey</h2><p>Whether you're a graduate, a school or an employer, Credenza gives you the same trusted record, from the same source.</p></div>
       <div class="k-tabs reveal-k" role="tablist" aria-label="Audiences"><span class="k-tab-ind" aria-hidden="true"></span>${Object.keys(TABS).map((k, i) => tab(k, i === 0)).join("")}</div>
       <div class="k-split reveal-k" id="kTabBody">${tabBody("graduates")}</div>
+    </div></section>
+
+    <section class="k-app" id="k-app"><div class="k-in k-appgrid">
+      <div class="reveal-k"><span class="k-eyebrow light">Credenza mobile app</span><h2 class="k-h2 light">Your credentials,<br>in your pocket</h2><p>Everything from the web wallet, built for your phone. Check your verified records, request WAEC services and claim credentials from anywhere.</p>
+        <ul class="k-appfeat">${[["award", "WAEC Services", "Request, receive and store WAEC results and certificates."], ["search", "Claim Credentials", "Search the public directory and claim your records."], ["file", "Recent Credentials", "See what you opened last, with time stamps."]].map(([ic, t, d], i) => `<li data-shot="${i === 1 ? 2 : 1}"><span class="kf-ic">${I(ic, "sm")}</span><span><b>${t}</b><small>${d}</small></span></li>`).join("")}</ul></div>
+      <div class="k-appstage reveal-k">
+        <div class="k-appglow" aria-hidden="true"></div>
+        <figure class="k-phone big a1"><img src="assets/app/dashboard-1.webp" alt="Credenza mobile app: Hello David dashboard with WAEC Services card and recent credentials" width="880" height="1912" loading="lazy"></figure>
+        <figure class="k-phone big a2"><img src="assets/app/dashboard-2.webp" alt="Credenza mobile app: dashboard showing the Claim Credentials card" width="880" height="1912" loading="lazy"></figure>
+        <span class="k-callout c1">${I("check", "sm")} Verified records at a glance</span>
+        <span class="k-callout c2">${I("award", "sm")} WAEC in one tap</span>
+      </div>
     </div></section>
 
     <section class="k-sec k-verify" id="k-verify"><div class="k-in">
@@ -185,6 +215,30 @@
     /* spotlight follows pointer in hero */
     const hero = $("#kHero");
     if (hero && !reduce) on(hero, "pointermove", (e) => { const r = hero.getBoundingClientRect(); hero.style.setProperty("--sx", ((e.clientX - r.left) / r.width) * 100 + "%"); hero.style.setProperty("--sy", ((e.clientY - r.top) / r.height) * 100 + "%"); });
+
+    /* power on intro */
+    const heroEl = $("#kHero"), gate = $("#kGate");
+    const revealConsole = () => { $$("#kHero [data-kcount]").forEach(count); };
+    const powerOn = (instant) => {
+      if (!heroEl || heroEl.classList.contains("on")) return;
+      try { sessionStorage.setItem("kPowered", "1"); } catch (e) {}
+      const finish = () => { heroEl.classList.add("on"); heroEl.classList.remove("booting"); revealConsole(); timers.push(setTimeout(() => gate && gate.remove(), 1100)); };
+      if (instant || reduce) { finish(); return; }
+      heroEl.classList.add("booting");
+      const st = $("#kGateStatus"), ttl = $("#kGateTitle");
+      const steps = ["Connecting to the Akowe directory", "Checking issuer signatures", "Credentials verified"];
+      steps.forEach((t, i) => timers.push(setTimeout(() => { if (st) st.textContent = t; if (i === 2) { heroEl.classList.add("verified"); if (ttl) ttl.innerHTML = "Welcome to Credenza"; } }, 250 + i * 650)));
+      timers.push(setTimeout(finish, 2300));
+    };
+    if (gate) {
+      on($("#kPower"), "click", () => powerOn(false));
+      on(gate, "click", (e) => { if (e.target.closest("[data-kskip]")) powerOn(true); });
+      on(document, "keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && document.activeElement === document.body && !heroEl.classList.contains("on")) { e.preventDefault(); powerOn(false); } });
+      timers.push(setTimeout(() => { const b = $("#kPower"); if (b && scrollY < 50) b.focus({ preventScroll: true }); }, 400));
+    } else revealConsole();
+    /* phones in the app section swap focus when a feature is hovered */
+    const appStage = $(".k-appstage");
+    if (appStage) on($(".k-appfeat"), "pointerover", (e) => { const li = e.target.closest("li"); if (!li) return; appStage.dataset.focus = li.dataset.shot; $$(".k-appfeat li").forEach((x) => x.classList.toggle("on", x === li)); });
 
     /* tabs with sliding indicator */
     const wireTabs = (sel, attr, bodySel, fn) => {

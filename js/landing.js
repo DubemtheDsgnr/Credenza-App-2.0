@@ -136,7 +136,6 @@
           <button class="kg-skip" data-kskip>Skip intro</button></div></div>`}
       <div class="s-wrap s-hero-in">
         <div class="h-copy">
-          <p class="s-kicker"><span class="kd"></span> <b><span data-kcount="${inst}">0</span>+</b> institutions searchable on Credenza</p>
           <h1 class="s-h1">Academic credentials you can <span class="hl">trust<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 2, 197 10"/></svg></span>.</h1>
           <p class="s-lead">Credenza is a digital wallet for your certificates. Claim your degree, get your WAEC result and send verified proof to any employer or school in one link.</p>
           <div class="s-ctas"><a class="s-btn lg" href="#${go}">Get started ${I("right", "sm")}</a><a class="s-btn lg ghost" href="#waec-certificate">${I("award", "sm")} Request WAEC certificate</a></div>

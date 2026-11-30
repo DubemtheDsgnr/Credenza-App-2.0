@@ -190,8 +190,11 @@ TYPE: Inter throughout, 300 to 700
 
 .sc-txt h3 { font-size: 19px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 6px; color: var(--ink); }
 .sc-txt p { font-size: 15px; color: var(--n); margin: 0; max-width: 40ch; }
-.sc-go { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; font-size: 14px; font-weight: 600; color: var(--p); margin-top: -6px; }
-.sc-go svg.i { transition: transform .2s; } .s-card:hover .sc-go svg.i { transform: translateX(4px); }
+.sc-go { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 -28px; padding: 16px 28px; background: #fff; border-top: 1px solid var(--line); font-size: 15px; font-weight: 600; color: var(--p); transition: background .2s, color .2s; }
+.sc-go svg.i { width: 30px; height: 30px; padding: 7px; border-radius: 50%; background: var(--soft); color: var(--p); flex: none; transition: transform .2s, background .2s, color .2s; }
+.sc-go:hover { background: var(--soft); color: #006b6c; }
+.s-card:hover .sc-go svg.i, .sc-go:hover svg.i { background: var(--p); color: #fff; transform: translateX(3px); }
+.s-card .mk { margin-bottom: 0; }
 
 /* mockups */
 .mk { margin-top: auto; background: #fff; border-radius: 12px 12px 0 0; border: 1px solid var(--line); border-bottom: 0; box-shadow: 0 -10px 40px -20px rgba(13, 27, 30, .25); padding: 16px; display: grid; gap: 10px; font-size: 13px; }

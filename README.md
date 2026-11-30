@@ -1,6 +1,6 @@
 # Credenza App 2.0
 
-A professional redesign of Akowe Credenza, the digital credential wallet. Built with HTML, CSS and JavaScript: an animated landing page, plus flows to claim credentials, verify identity, request WAEC results and build resumes.
+A professional redesign of Akowe Credenza, the digital credential wallet. Built with HTML, CSS and JavaScript: an animated landing page with a map of Nigeria, plus flows to claim credentials, verify identity, request WAEC results and build resumes.
 
 **Live site:** https://dubemthedsgnr.github.io/Credenza-App-2.0/
 
@@ -34,7 +34,9 @@ You can also sign up with a new account. Data is saved in the browser's localSto
 * `js/illustrations.js`: original SVG line illustrations for the website hero, empty states and confirmations
 * `js/data.js`: demo account, sample academic directory, plans, WAEC sample result
 * `js/institutions.js`: the institution list from the original app
-* `js/app.js`: router, every screen, forms and flows
+* `js/app.js`: router, every app screen, forms and flows
+* `js/landing.js` and `css/landing.css`: the public landing page (dark starfield hero, audience tabs, verification routes, services, security, FAQ)
+* `js/nigeria.js`: map data for the 36 states and FCT (from the open DataMaps topojson), plus the featured institutions
 * `assets/`: logo, landing images, WAEC and GITEX marks
 
 ## Routes
@@ -59,3 +61,14 @@ To connect to the real backend, replace the functions in `FORMS` and `ACTIONS` i
 * **Layout:** a deep teal sidebar with Workspace and Services sections, and a white top bar with a quick Claim credential action. On phones this becomes a bottom tab bar.
 * **Dashboard:** a Profile strength card shows the next recommended step (verify NIN, claim a credential, complete the profile, add a WAEC result). The card hides itself once everything is done.
 * **Motion:** limited to short fades, and switched off entirely for visitors who set "reduce motion" in their system settings.
+
+## Map of Nigeria and school logos
+
+The "Find your school" section draws Nigeria state by state. Each featured institution then appears as a badge at its city and links to a central verification hub.
+
+The badges show initials by default. To use a real logo, you need the institution's permission first:
+
+1. Add a square PNG to `assets/schools/`, for example `assets/schools/cu.png`.
+2. Set that school's `logo` field in `js/nigeria.js`, for example `"logo":"assets/schools/cu.png"`.
+
+The map then shows the logo inside the badge.

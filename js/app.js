@@ -96,6 +96,7 @@
     });
   }
 
+  window.CZH = { I, esc, naira, S: () => S };
   /* ---------------- router ---------------- */
   const routes = {};
   const route = (name, opts, fn) => { routes[name] = { ...opts, fn }; };
@@ -115,7 +116,7 @@
     if (r.auth && !S.session) { T.redirect = location.hash.slice(1); location.hash = "login"; return; }
     if (r.guest && S.session) { location.hash = "dashboard"; return; }
     document.title = (r.title ? r.title + " · " : "") + "Akowe Credenza";
-    if (name !== "home" && typeof landingCleanup === "function") landingCleanup();
+    if (name !== "home") landingCleanup();
     $("#app").innerHTML = r.fn(param);
     document.body.classList.remove("nav-open");
     bindWidgets($("#app"));
@@ -203,116 +204,10 @@
     ["Who can see my credentials?", "Only you, unless you create a share link or make your career profile public. Share links can expire and your profile can be made private at any time."],
   ];
   const TICKER = ["Covenant University", "University of Lagos", "University of Ibadan", "Ahmadu Bello University, Zaria", "Obafemi Awolowo University", "University of Nigeria, Nsukka", "Lagos State University", "Babcock University", "University of Benin", "Federal University of Technology, Akure", "Bayero University, Kano", "Pan-Atlantic University"].filter((n) => (window.CREDENZA_INSTITUTIONS || []).some((i) => i.toLowerCase().startsWith(n.toLowerCase().split(",")[0])));
-  route("home", { title: "Home" }, () => `
-    <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
-    <header class="x-nav" id="xnav"><div class="in"><a href="#home"><img src="assets/logo.png" alt="Akowe Credenza"></a>
-      <nav aria-label="Website"><a href="#how" data-scroll>How it works</a><a href="#product" data-scroll>Product</a><a href="#features" data-scroll>Features</a><a href="#audiences" data-scroll>For institutions</a><a href="#faq" data-scroll>FAQ</a></nav>
-      <div class="row" style="gap:8px">${S.session ? `<a class="btn" href="#dashboard">Go to dashboard</a>` : `<a class="btn ghost" href="#login">Sign in</a><a class="btn" href="#signup">Create account</a>`}</div></div></header>
-    <section class="x-hero" id="hero">
-      <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><div class="grid-bg" aria-hidden="true"></div>
-      <div class="in">
-        <div class="hero-copy"><span class="pill-tag"><span class="live-dot"></span>Now with WAEC result verification</span>
-          <h1><span class="ln"><span>Your academic</span></span> <span class="ln"><span>credentials,</span></span> <span class="ln"><span><span class="accent">verified</span> and always</span></span> <span class="ln"><span>within reach.</span></span></h1>
-          <p class="lead">Credenza lets students and graduates store, access and share verified degrees, WAEC results and certificates. Employers and institutions confirm authenticity in seconds.</p>
-          <div class="cta"><a class="btn lg shine" href="#${S.session ? "dashboard" : "signup"}">Create your wallet ${I("arrowR", "sm")}</a><a class="btn lg ghost" href="#how" data-scroll>${I("info", "sm")} How it works</a></div>
-          <ul class="proof"><li>${I("shieldCheck", "sm")} Issuer verified</li><li>${I("lock", "sm")} NDPR compliant</li><li>${I("share", "sm")} Secure sharing</li></ul></div>
-        <div class="hero-art" id="heroArt">
-          <div class="layer" data-depth="10">${ILLO.hero()}</div>
-          <div class="note-pos n1 layer" data-depth="26"><div class="float-note"><span class="ok">${I("check", "sm")}</span><div><b>Credential verified</b><small>Covenant University · BSc</small></div></div></div>
-          <div class="note-pos n2 layer" data-depth="18"><div class="float-note"><span class="ok blue">${I("share", "sm")}</span><div><b>Share link opened</b><small>Recruiter viewed your degree</small></div></div></div>
-          <div class="note-pos n3 layer" data-depth="32"><div class="float-note"><span class="ok gold">${I("award", "sm")}</span><div><b>WAEC result added</b><small>9 subjects · verified</small></div></div></div>
-        </div>
-      </div>
-      <a class="scroll-cue" href="#how" data-scroll aria-label="Scroll to how it works"><span></span></a>
-    </section>
-    <section class="ticker" aria-label="Examples of institutions available in directory search"><div class="in"><span class="tk-label">Search across institutions such as</span></div>
-      <div class="tk-wrap"><div class="tk-track">${[...TICKER, ...TICKER].map((t) => `<span>${I("school", "sm")}${esc(t)}</span>`).join("")}</div></div></section>
-    <section class="facts"><div class="in">
-      <div class="reveal"><b><span data-count="${(window.CREDENZA_INSTITUTIONS || []).length}">0</span>+</b><span>Institutions available in directory search</span></div>
-      <div class="reveal"><b><span data-count="3">0</span></b><span>Credential types: degrees, WAEC results, certificates</span></div>
-      <div class="reveal"><b>1 click</b><span>Verification for recipients</span></div>
-      <div class="reveal"><b>NDPR</b><span>Data protection standard</span></div></div></section>
-    <section class="x-sec" id="how"><div class="in"><div class="x-head reveal"><span class="eyebrow">How it works</span><h2>Three steps to a verified credential wallet</h2><p>From sign up to sharing verifiable proof, the whole process takes a few minutes.</p></div>
-      <div class="steps-wrap"><svg class="steps-line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 10 H1000"/></svg>
-      <div class="steps">
-        <div class="step reveal">${ILLO.idcheck()}<h3>Create and verify your account</h3><p>Sign up with your email, confirm it, and verify your identity once with your NIN.</p></div>
-        <div class="step reveal">${ILLO.search()}<h3>Claim your records</h3><p>Search the Akowe academic directory using the name on your certificate and claim matching records.</p></div>
-        <div class="step reveal">${ILLO.trophy()}<h3>Share verifiable proof</h3><p>Send a secure link to an employer or institution. They can confirm authenticity instantly.</p></div>
-      </div></div></div></section>
-    <section class="x-sec alt" id="product"><div class="in product">
-      <div class="x-head reveal" style="margin:0"><span class="eyebrow">Product</span><h2>A clear view of everything you've earned</h2><p>Your dashboard brings degrees, results and certificates together, with status at a glance and the next step always visible.</p>
-        <ul class="ticks"><li>${I("check", "sm")} Folders for degrees, transcripts and certifications</li><li>${I("check", "sm")} Verification status on every record</li><li>${I("check", "sm")} WAEC requests tracked from payment to completion</li></ul>
-        <a class="btn" href="#${S.session ? "dashboard" : "signup"}" style="justify-self:start;margin-top:8px">Explore the wallet ${I("arrowR", "sm")}</a></div>
-      <div class="mock reveal" id="mock" aria-label="Preview of the Credenza dashboard" role="img">
-        <div class="mock-bar"><i></i><i></i><i></i><span>credenza.akowe.app/dashboard</span></div>
-        <div class="mock-body"><div class="mock-side"><b></b><span class="on"></span><span></span><span></span><span></span><span></span></div>
-          <div class="mock-main"><div class="mock-h"><div><b>Good morning, Ada</b><small>Manage, claim and verify your credentials</small></div><span class="mock-btn">Claim credential</span></div>
-            <div class="mock-stats"><div><small>Akowe credentials</small><b data-count="4">0</b></div><div><small>External</small><b data-count="2">0</b></div><div><small>Verified</small><b data-count="6">0</b></div></div>
-            <div class="mock-list">${[["BSc Industrial Mathematics", "Covenant University"], ["WAEC SSCE Result 2014", "WAEC"], ["Business Analytics Nanodegree", "Udacity"]].map(([t, i], k) => `<div style="--d:${k}"><span class="mf">${I("file", "sm")}</span><span><b>${t}</b><small>${i}</small></span><em>Verified</em></div>`).join("")}</div></div></div></div>
-    </div></section>
-    <section class="x-sec" id="features"><div class="in"><div class="x-head reveal"><span class="eyebrow">Features</span><h2>Everything you need to manage your credentials</h2><p>Designed for students, graduates and professionals who need reliable access to their records.</p></div>
-      <div class="bento">
-        <div class="tile t1 reveal"><span class="ti">${I("file")}</span><h3>Credential wallet</h3><p>Keep degrees, transcripts, nanodegrees and WAEC results organised in folders you control.</p>
-          <div class="mini-wallet"><div><span class="dot"></span>BSc Industrial Mathematics <span class="badge green">Verified</span></div><div><span class="dot"></span>WAEC SSCE Result <span class="badge green">Verified</span></div><div><span class="dot"></span>Business Analytics Nanodegree <span class="badge">Uploaded</span></div></div></div>
-        <div class="tile reveal"><span class="ti">${I("share")}</span><h3>Secure sharing</h3><p>Expiring share links replace email attachments and reduce the risk of forged documents.</p></div>
-        <div class="tile reveal"><span class="ti">${I("award")}</span><h3>WAEC services</h3><p>Request verified results or certificates and follow each application's status.</p></div>
-        <div class="tile reveal"><span class="ti">${I("scroll")}</span><h3>Resume builder</h3><p>Generate a professional resume from your career profile, with optional AI writing assistance.</p></div>
-        <div class="tile reveal"><span class="ti">${I("fileUser")}</span><h3>Public career profile</h3><p>Share a professional profile that lists your verified credentials alongside your experience.</p></div>
-      </div></div></section>
-    <section class="x-sec verify-sec"><div class="in verify">
-      <div class="vdemo reveal" aria-label="Animation: a recipient verifies a shared credential" role="img">
-        <div class="vd-url">${I("lock", "sm")}<span class="typed" data-text="credenza.akowe.app/share/7Kq2xd"></span></div>
-        <div class="vd-card"><div class="vd-top"><span class="mf">${I("grad", "sm")}</span><div><b>Bachelor of Science</b><small>Industrial Mathematics · Covenant University</small></div></div>
-          <div class="vd-rows"><span><small>Holder</small>Ifedubem Ezike</span><span><small>Class</small>Second Class Upper</span><span><small>Issued</small>July 2019</span></div>
-          <div class="vd-check"><span class="spin"></span><span class="txt">Checking issuer record</span></div>
-          <div class="vd-ok">${I("shieldCheck", "sm")} Verified by Akowe · issuer signature valid</div></div></div>
-      <div class="x-head reveal" style="margin:0"><span class="eyebrow">Verification</span><h2>Proof that speaks for itself</h2><p>Recipients open your link and see the record together with its verification status, checked against the issuing institution. No accounts, no attachments, no waiting.</p>
-        <ul class="ticks"><li>${I("check", "sm")} Links can expire or be revoked</li><li>${I("check", "sm")} Every view checks the issuer record</li><li>${I("check", "sm")} Works on any device</li></ul></div>
-    </div></section>
-    <section class="x-sec alt" id="audiences"><div class="in"><div class="aud-grid">
-      <div class="aud reveal"><span class="aud-ic">${I("grad")}</span><span class="eyebrow">For graduates and job seekers</span><h3>Own your academic history</h3><ul><li>${I("check", "sm")} Permanent access to verified records</li><li>${I("check", "sm")} Apply with credentials employers can trust</li><li>${I("check", "sm")} Build a resume from your real records</li></ul></div>
-      <div class="aud reveal"><span class="aud-ic">${I("brief")}</span><span class="eyebrow">For institutions and employers</span><h3>Verify qualifications instantly</h3><ul><li>${I("check", "sm")} Tamper proof, blockchain backed records</li><li>${I("check", "sm")} Real time applicant verification</li><li>${I("check", "sm")} Reduced exposure to certificate fraud</li></ul></div>
-    </div></div></section>
-    <section class="x-sec" id="faq"><div class="in faq-wrap"><div class="x-head reveal"><span class="eyebrow">FAQ</span><h2>Frequently asked questions</h2><p>Can't find what you need? Contact support from your dashboard.</p></div>
-      <div class="faq reveal">${FAQ.map(([q, a], i) => `<details ${i === 0 ? "open" : ""}><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("")}</div></div></section>
-    <section class="cta-big"><div class="cta-shapes" aria-hidden="true"><i></i><i></i><i></i></div><div class="in reveal"><div><span class="eyebrow light">Get started</span><h2>Secure your credentials today.</h2><p>Create a free Credenza wallet and claim your verified records from the Akowe directory.</p></div><div class="row"><a class="btn lg white" href="#${S.session ? "dashboard" : "signup"}">Create your wallet ${I("arrowR", "sm")}</a><a class="btn lg outline-light" href="#login">Sign in</a></div></div></section>
-    <footer class="x-foot"><div class="in"><div><img src="assets/logo.png" alt="Akowe Credenza"><p>Part of the Akowe platform. Credenza adheres to NDPR standards for data security and privacy.</p></div>
-      <div><b>Product</b><nav><a href="#signup">Create account</a><a href="#login">Sign in</a><a href="#waec-certificate">WAEC certificate request</a><a href="#gitex">GITEX Nigeria</a></nav></div>
-      <div><b>Legal</b><nav><a href="#terms">Terms and conditions</a><a href="#privacy">Privacy policy</a><a href="mailto:dpo@akowe.app">dpo@akowe.app</a></nav></div></div>
-      <div class="copy"><span>© ${new Date().getFullYear()} Credenza. All rights reserved.</span><span>An Akowe product</span></div></footer>`);
-  let landingCleanup = null;
-  routes["home"].after = () => {
-    if (landingCleanup) landingCleanup();
-    let reduce = false; try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-    const countIn = (el) => { const to = +el.dataset.count; if (reduce) { el.textContent = to; return; } const t0 = performance.now(); const st = (t) => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); };
-    const typeIn = (el) => { const txt = el.dataset.text; if (reduce) { el.textContent = txt; return; } let i = 0; el.textContent = ""; const iv = setInterval(() => { el.textContent = txt.slice(0, ++i); if (i >= txt.length) clearInterval(iv); }, 45); };
-    const timers = [];
-    const playDemo = (vd) => { timers.forEach(clearTimeout); vd.dataset.state = "typing"; typeIn(vd.querySelector(".typed")); if (reduce) { vd.dataset.state = "ok"; return; } timers.push(setTimeout(() => (vd.dataset.state = "checking"), 1700), setTimeout(() => (vd.dataset.state = "ok"), 3500)); };
-    const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const t = e.target; t.classList.add("in-view"); io.unobserve(t);
-      $$("[data-count]", t).forEach(countIn);
-      if (t.matches(".vdemo")) playDemo(t);
-    }), { threshold: .18 }) : null;
-    $$(".reveal, .steps-wrap, .mock").forEach((el) => (io ? io.observe(el) : el.classList.add("in-view")));
-    if (!io) $$("[data-count]").forEach((el) => (el.textContent = el.dataset.count));
-    /* header + progress */
-    const bar = $("#scrollBar"), nav = $("#xnav");
-    const onScroll = () => { const h = document.documentElement; const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight); if (bar) bar.style.transform = `scaleX(${p})`; nav?.classList.toggle("tight", h.scrollTop > 20); };
-    addEventListener("scroll", onScroll, { passive: true }); onScroll();
-    /* parallax on the hero art */
-    const art = $("#heroArt"); let raf = 0;
-    const onMove = (e) => { if (reduce || !art || raf) return; raf = requestAnimationFrame(() => { raf = 0; const r = art.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; $$(".layer", art).forEach((l) => { const d = +l.dataset.depth; l.style.transform = `translate3d(${(-x * d).toFixed(1)}px, ${(-y * d).toFixed(1)}px, 0)`; }); }); };
-    addEventListener("pointermove", onMove);
-    /* verification demo replays every 9 seconds while visible */
-    const vd = $(".vdemo"); let loop = null;
-    if (vd && !reduce) loop = setInterval(() => { if (vd.classList.contains("in-view")) playDemo(vd); }, 9000);
-    if (!io && vd) vd.dataset.state = "ok";
-    /* spotlight on feature tiles */
-    const onTile = (e) => { const t = e.target.closest(".tile"); if (!t) return; const r = t.getBoundingClientRect(); t.style.setProperty("--mx", e.clientX - r.left + "px"); t.style.setProperty("--my", e.clientY - r.top + "px"); };
-    $("#features")?.addEventListener("pointermove", onTile);
-    landingCleanup = () => { removeEventListener("scroll", onScroll); removeEventListener("pointermove", onMove); clearInterval(loop); timers.forEach(clearTimeout); landingCleanup = null; };
-  };
+  route("home", { title: "Home" }, () => window.LANDING.render());
+  routes["home"].after = () => window.LANDING.after();
+  const landingCleanup = () => window.LANDING.cleanup();
+
 
 
   /* ---------------- auth ---------------- */

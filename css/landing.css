@@ -415,3 +415,31 @@ LAYOUT: 1200px column, centered heads for intros, split heads for big statements
   .k-hero .k-gate { transition: none; }
   .k-stage .k-phone.p1 { transform: rotate(-6deg); } .k-stage .k-phone.p2 { transform: rotate(6deg); }
 }
+
+/* ======================================================================
+   Full width logo strip: institutions and data protection marks
+   ====================================================================== */
+.k-logos { padding: clamp(56px, 7vw, 88px) 0 clamp(40px, 5vw, 64px); background: #fff; overflow: hidden; display: grid; gap: 18px; }
+.k-logos-h { text-align: center; font-size: 14px; font-weight: 500; color: var(--kmute); margin: 0 auto 10px; padding: 0 20px; max-width: 60ch; }
+.lg-row { width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.lg-track { display: flex; gap: 14px; width: max-content; animation: lgScroll 70s linear infinite; }
+.lg-row.rev .lg-track { animation-name: lgScrollRev; animation-duration: 50s; }
+.lg-row:hover .lg-track { animation-play-state: paused; }
+@keyframes lgScroll { to { transform: translateX(-50%); } }
+@keyframes lgScrollRev { from { transform: translateX(-33.333%); } to { transform: translateX(0); } }
+.lg-item { display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border: 1px solid var(--kline); border-radius: 999px; background: #fff; white-space: nowrap; transition: border-color .25s, box-shadow .25s, transform .25s; }
+.lg-item:hover { border-color: #cdeeed; box-shadow: 0 14px 30px -20px rgba(3, 16, 16, .45); transform: translateY(-2px); }
+.lg-name { font-size: 15px; font-weight: 500; color: #2c4040; }
+.lg-crest { --c: var(--kt); position: relative; width: 40px; height: 46px; display: grid; place-items: center; flex: none; }
+.lg-crest svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lg-crest svg path { fill: var(--c); }
+.lg-crest svg path.in { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1; }
+.lg-crest b { position: relative; color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: -.01em; margin-top: -2px; }
+.lg-crest img { width: 44px; height: 44px; object-fit: contain; }
+.lg-item.trust { background: var(--kbg); border-color: transparent; padding: 10px 20px 10px 10px; }
+.lg-shield { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--kd); color: var(--km); flex: none; }
+.lg-tlogo { height: 40px; width: auto; max-width: 120px; object-fit: contain; }
+.lg-tt b { display: block; font-size: 15px; font-weight: 700; color: var(--kink); letter-spacing: -.01em; }
+.lg-tt small { display: block; font-size: 12px; color: var(--kmute); }
+@media (max-width: 640px) { .lg-name { font-size: 14px; } .lg-item { padding: 8px 14px 8px 8px; } }
+@media (prefers-reduced-motion: reduce) { .lg-track { animation: none !important; flex-wrap: wrap; width: auto; justify-content: center; padding: 0 16px; } .lg-row { -webkit-mask-image: none; mask-image: none; } .lg-item[aria-hidden="true"] { display: none; } }

@@ -72,3 +72,10 @@ The badges show initials by default. To use a real logo, you need the institutio
 2. Set that school's `logo` field in `js/nigeria.js`, for example `"logo":"assets/schools/cu.png"`.
 
 The map then shows the logo inside the badge.
+
+## Logo strip (universities and data protection)
+
+Under the hero, a full-width strip scrolls university crests on one row and data protection badges on the other. Hovering pauses it.
+
+* **University logos:** add the file to `assets/schools/` and set the school's `logo` field in `js/nigeria.js`. The same logo then shows in the strip and on the map.
+* **Data protection logos (NDPR, NDPA, NDPC):** add the file to `assets/trust/` and set `logo` on the matching entry in the `TRUST` list in `js/landing.js`. Only show a regulator's mark for a registration or audit that Akowe actually holds.

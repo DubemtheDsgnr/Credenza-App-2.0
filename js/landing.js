@@ -17,6 +17,17 @@
     Sharing: [["share", "Secure links", "Share a record with anyone, no attachments needed."], ["clock", "Expiry controls", "Links expire after 7 days, 30 days, or never."], ["eye", "View only access", "Choose whether recipients can verify or just view."], ["lock", "Revocable", "Turn off access whenever you want."]],
     Career: [["fileUser", "Career profile", "Education, experience, skills and projects in one place."], ["globe", "Public profile", "A shareable profile backed by verified credentials."], ["scroll", "Resume builder", "Classic and modern templates with live preview."], ["sparkle", "AI suggestions", "Optional help writing a stronger summary."]],
   };
+  /* Data protection and trust marks. Set "logo" to an image path once you have the official file
+     and confirmation that Akowe holds that registration or certification. */
+  const TRUST = [
+    { t: "NDPR", d: "Nigeria Data Protection Regulation", ic: "shieldCheck", logo: "" },
+    { t: "NDPA 2023", d: "Nigeria Data Protection Act", ic: "book", logo: "" },
+    { t: "Your data rights", d: "Access, correct or delete on request", ic: "lock", logo: "" },
+    /* Add { t: "NDPC", d: "Registered with the Nigeria Data Protection Commission", logo: "assets/trust/ndpc.png" } once registration is confirmed. */
+    { t: "NIN check", d: "Identity verified against NIMC records", ic: "fingerprint", logo: "" },
+    { t: "Issuer signed", d: "Records signed by the institution", ic: "award", logo: "" },
+    { t: "Blockchain", d: "Tamper evident record anchoring", ic: "layers", logo: "" },
+  ];
   const FAQ = [
     ["What does Credenza cost?", "Creating a wallet and claiming credentials from the Akowe directory is free. WAEC result and certificate requests, and the Pro and Premium resume plans, are paid services with fees shown before checkout."],
     ["How can an employer confirm a credential is genuine?", "Akowe credentials are issued by the institution and anchored on a blockchain. A share link lets the recipient view the record and its verification status directly."],
@@ -25,6 +36,7 @@
   ];
 
   const powered = () => { try { return sessionStorage.getItem("kPowered") === "1"; } catch (e) { return false; } };
+  const crest = (s) => `<span class="lg-crest" style="--c:${s.color}">${s.logo ? `<img src="${s.logo}" alt="" loading="lazy">` : `<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 1 L38 7 V22 C38 33 30 41 20 45 C10 41 2 33 2 22 V7 Z"/><path class="in" d="M20 5 L34 10 V22 C34 31 28 37 20 41 C12 37 6 31 6 22 V10 Z"/></svg><b>${s.short}</b>`}</span>`;
   function mapSVG() {
     const N = window.NGA;
     if (!N) return "";
@@ -86,6 +98,12 @@
         <figure class="k-phone p1"><img src="assets/app/dashboard-1.webp" alt="Credenza mobile app dashboard with WAEC Services and recent credentials" width="880" height="1912"></figure>
         <figure class="k-phone p2"><img src="assets/app/dashboard-2.webp" alt="Credenza mobile app dashboard with a Claim Credentials card" width="880" height="1912"></figure>
       </div>
+    </section>
+
+    <section class="k-logos" aria-label="Institutions and data protection standards">
+      <p class="k-logos-h">Search records from institutions across Nigeria, protected to national data standards</p>
+      <div class="lg-row" aria-label="Featured institutions"><div class="lg-track">${[0, 1].map((dup) => N.schools.map((sc) => `<span class="lg-item" ${dup ? 'aria-hidden="true"' : ""}>${crest(sc)}<span class="lg-name">${esc(sc.name)}</span></span>`).join("")).join("")}</div></div>
+      <div class="lg-row rev" aria-label="Data protection and trust standards"><div class="lg-track">${[0, 1, 2].map((dup) => TRUST.map((b) => `<span class="lg-item trust" ${dup ? 'aria-hidden="true"' : ""}>${b.logo ? `<img class="lg-tlogo" src="${b.logo}" alt="${esc(b.t)}" loading="lazy">` : `<span class="lg-shield">${I(b.ic, "sm")}</span>`}<span class="lg-tt"><b>${esc(b.t)}</b><small>${esc(b.d)}</small></span></span>`).join("")).join("")}</div></div>
     </section>
 
     <section class="k-sec" id="k-wallet"><div class="k-in">

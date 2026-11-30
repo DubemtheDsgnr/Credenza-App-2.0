@@ -555,7 +555,7 @@ TYPE: Inter throughout, 300 to 700
    animated web app that claims, verifies and shares a degree
    ====================================================================== */
 .s-nav-in { height: 80px; }
-.h-dark { padding: clamp(70px, 9vw, 120px) 0 clamp(230px, 22vw, 300px); }
+.h-dark { padding: clamp(70px, 9vw, 120px) 0 clamp(80px, 9vw, 120px); }
 .hx-in { position: relative; width: min(1100px, calc(100% - 40px)); margin: 0 auto; text-align: center; display: grid; justify-items: center; }
 .s-hero:not(.on) .hx-in { visibility: hidden; }
 .hx-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 26px; padding: 7px 16px 7px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .05); color: #cfe3e1; font-size: 14px; font-weight: 500; }
@@ -678,3 +678,38 @@ TYPE: Inter throughout, 300 to 700
   .ap-new em { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .ap-cursor { display: none; } .hx-d { opacity: 1; } }
+
+
+/* mobile app section: real screen elements instead of phone screenshots */
+.s-appstage.ui { height: auto; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 16px; align-items: start; padding: 10px 0 40px; }
+.ui-col { display: grid; gap: 16px; position: relative; z-index: 1; }
+.ui-col.shift { margin-top: 48px; }
+.ui-card { background: #fff; border: 1px solid #d8ecec; border-radius: 18px; padding: 16px; box-shadow: 0 24px 48px -30px rgba(13, 27, 30, .45); transition: box-shadow .35s, transform .35s, border-color .35s; animation: hFloat 8s ease-in-out infinite; animation-delay: calc(var(--f) * -1.3s); }
+.ui-card.on { border-color: var(--p); box-shadow: 0 0 0 4px rgba(0, 128, 129, .14), 0 30px 60px -30px rgba(0, 128, 129, .55); transform: scale(1.03); }
+.ui-hello b { display: block; font-size: 20px; letter-spacing: -.02em; color: var(--ink); }
+.ui-hello small { color: var(--n); font-size: 12.5px; }
+.ui-waec { background: #0f7f80; border-color: #0f7f80; color: #fff; display: grid; gap: 10px; }
+.ui-waec.on { border-color: var(--mint); }
+.uw-h { display: flex; align-items: center; gap: 10px; } .uw-h img { width: 34px; height: 34px; object-fit: contain; } .uw-h b { font-size: 17px; }
+.ui-waec p, .ui-claim p { margin: 0; font-size: 12.5px; line-height: 1.45; }
+.ui-waec p { color: #e2f4f3; }
+.ui-btn { display: block; text-align: center; font-size: 13px; font-weight: 600; padding: 10px; border-radius: 999px; background: var(--p); color: #fff; }
+.ui-btn.light { background: #fff; color: var(--p); }
+.ui-recent { display: grid; gap: 10px; } .ui-t { font-size: 14px; color: var(--ink); }
+.ur-row { display: flex; gap: 10px; align-items: center; border: 1px solid #cfe9e8; border-radius: 12px; padding: 10px 12px; background: #f9fefe; }
+.ur-row b { display: block; font-size: 13px; } .ur-row small { color: var(--n); font-size: 11px; }
+.ur-ic, .us-ic { color: var(--p); display: grid; place-items: center; }
+.ui-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; }
+.ui-stats > div { border-radius: 12px; padding: 12px; background: repeating-linear-gradient(135deg, #f4fbfb 0 6px, #eef7f7 6px 12px); display: grid; gap: 2px; }
+.ui-stats small { color: var(--n); font-size: 11px; } .ui-stats b { font-size: 24px; color: var(--ink); line-height: 1.1; }
+.us-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--p); box-shadow: 0 0 0 4px #d5efee; margin: 3px 0 4px 3px; }
+.ui-stats .us-ic { justify-content: start; }
+.ui-claim { display: grid; gap: 10px; background: #f9fefe; } .ui-claim > b { font-size: 17px; color: var(--ink); } .ui-claim p { color: var(--n); }
+.ui-tabs { display: flex; justify-content: space-around; padding: 12px 8px; border-radius: 999px; }
+.ui-tabs span { display: grid; justify-items: center; gap: 4px; color: var(--n); } .ui-tabs small { font-size: 11px; }
+.ui-tabs span.on { color: var(--p); font-weight: 600; }
+@media (max-width: 640px) {
+  .s-appstage.ui { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .ui-col.shift { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ui-card { animation: none; } }

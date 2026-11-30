@@ -150,31 +150,6 @@
         <div class="h-proof">${["Free to start", "NDPR aligned", "Issuer signed records"].map((t) => `<span>${I("checkCircle", "sm")} ${t}</span>`).join("")}</div>
       </div>
       </div>
-      <div class="s-wrap s-showcase">
-        <ol class="ap-steps" id="apSteps" aria-hidden="true"><li data-p="1"><b>1</b> Claim</li><li data-p="2"><b>2</b> Verify</li><li data-p="3"><b>3</b> Share</li></ol>
-        <div class="s-browser ap" id="sApp" role="img" aria-label="Animated demo: a user claims a degree, it is verified by the university, and the user shares it with a link">
-          <div class="sb-bar"><i></i><i></i><i></i><span>credenza.akowe.app/dashboard</span></div>
-          <div class="sb-body"><div class="sb-side"><img src="assets/logo.png" alt=""><span class="on">${I("grid", "sm")} Dashboard</span><span>${I("file", "sm")} Credentials</span><span>${I("fileUser", "sm")} Career</span><span>${I("scroll", "sm")} Resumes</span><span>${I("gear", "sm")} Settings</span></div>
-            <div class="sb-main"><div class="sb-h"><div><b>Good morning, Ada</b><small>Manage, claim and verify your credentials in one place.</small></div><span class="sb-cta ap-claim">${I("plus", "sm")} Claim credential</span></div>
-              <div class="sb-stats"><div><small>Akowe credentials</small><b data-ap="a">3</b></div><div><small>External</small><b data-ap="e">2</b></div><div><small>Verified</small><b data-ap="v">5</b></div></div>
-              <div class="sb-list">
-                <div class="ap-new"><span class="mk-av">${I("grad", "sm")}</span><span><b>BSc Industrial Mathematics</b><small>Covenant University · just now</small></span><em>Verified</em><span class="ap-sharebtn">${I("share", "sm")} Share</span></div>
-                ${[["WAEC SSCE Result 2014", "WAEC"], ["Business Analytics Nanodegree", "Udacity"], ["Growth Engineering Certificate", "External upload"]].map(([t, i]) => `<div><span class="mk-av">${I("file", "sm")}</span><span><b>${t}</b><small>${i}</small></span><em>Verified</em></div>`).join("")}
-              </div>
-              <p class="sb-note">Sample data</p>
-            </div></div>
-          <div class="ap-modal"><div class="ap-mbox">
-            <b class="ap-mt">Claim a credential</b><small>Search the Akowe directory with the name on your certificate</small>
-            <div class="ap-search">${I("search", "sm")}<span class="ap-type" data-text="Ifedubem Ezike, Covenant University"></span><i class="ap-caret"></i></div>
-            <div class="ap-res"><div class="r1"><span class="mk-av">${I("grad", "sm")}</span><span><b>EZIKE IFEDUBEM</b><small>BSc Industrial Mathematics · 2019</small></span><em>Match</em></div>
-              <div class="r2"><span class="mk-av">${I("grad", "sm")}</span><span><b>EZIKE IFEDUBEM C.</b><small>BSc Computer Science · 2021</small></span></div></div>
-            <div class="ap-go"><span class="t0">Claim this credential</span><span class="t1"><i class="spin"></i> Checking with Covenant University</span><span class="t2">${I("shieldCheck", "sm")} Verified by issuer</span></div>
-          </div></div>
-          <div class="ap-pop"><b>Share link</b><div class="ap-link">${I("lock", "sm")}<span class="ap-ltype" data-text="credenza.akowe.app/s/7Kq2xd"></span><em class="ap-copy">Copy</em></div><small>Expires in 7 days · view and verify only</small></div>
-          <div class="ap-toast">${I("checkCircle", "sm")} Credential added to your wallet</div>
-          <svg class="ap-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l15 7-6.5 2L10 19z"/></svg>
-        </div>
-      </div>
     </section>
 
     <section class="s-logos" aria-label="Institutions you can search on Credenza">
@@ -200,10 +175,20 @@
 
     <section class="s-app" id="s-app"><div class="s-wrap s-appgrid">
       <div class="reveal-k"><p class="s-eyebrow">Credenza mobile app</p><h2 class="s-h2 sm"><span class="dark">Your credentials, in your pocket.</span> <span class="tone">Everything in the web wallet, built for your phone.</span></h2>
-        <ul class="s-feat">${[["award", "WAEC Services", "Request, receive and store WAEC results and certificates."], ["search", "Claim Credentials", "Search the public directory and claim your records."], ["file", "Recent Credentials", "See what you opened last, with time stamps."]].map(([ic, t, d], i) => `<li data-shot="${i === 1 ? 2 : 1}"><span class="sf-ic">${I(ic, "sm")}</span><span><b>${t}</b><small>${d}</small></span></li>`).join("")}</ul></div>
-      <div class="s-appstage reveal-k" id="sAppStage"><div class="s-appglow" aria-hidden="true"></div>
-        <figure class="s-phone big a1"><img src="assets/app/dashboard-1.webp" alt="Credenza mobile app: Hello David dashboard with WAEC Services card and recent credentials" width="880" height="1912" loading="lazy"></figure>
-        <figure class="s-phone big a2"><img src="assets/app/dashboard-2.webp" alt="Credenza mobile app: dashboard showing the Claim Credentials card" width="880" height="1912" loading="lazy"></figure></div>
+        <ul class="s-feat">${[["award", "WAEC Services", "Request, receive and store WAEC results and certificates."], ["search", "Claim Credentials", "Search the public directory and claim your records."], ["file", "Recent Credentials", "See what you opened last, with time stamps."]].map(([ic, t, d], i) => `<li data-el="${i}"><span class="sf-ic">${I(ic, "sm")}</span><span><b>${t}</b><small>${d}</small></span></li>`).join("")}</ul></div>
+      <div class="s-appstage ui reveal-k" id="sAppStage" role="img" aria-label="Elements of the Credenza mobile app: greeting, credential counts, WAEC Services, Claim Credentials, recent credentials and the tab bar">
+        <div class="s-appglow" aria-hidden="true"></div>
+        <div class="ui-col">
+          <div class="ui-card ui-hello" style="--f:0"><b>Hello David,</b><small>Manage and access your credentials securely.</small></div>
+          <div class="ui-card ui-waec" data-el="0" style="--f:1"><div class="uw-h"><img src="assets/waec.webp" alt=""><b>WAEC Services</b></div><p>Request, receive, and securely store your WAEC results and certificates in one place. Keep your academic credentials safe and always available.</p><span class="ui-btn light">Access WAEC Services</span></div>
+          <div class="ui-card ui-recent" data-el="2" style="--f:2"><b class="ui-t">Recent Credentials</b>${[0, 1].map(() => `<div class="ur-row"><span class="ur-ic">${I("file", "sm")}</span><span><b>Bsc Certificate</b><small>Last Viewed: 8th January, 2:00pm WAT</small></span></div>`).join("")}</div>
+        </div>
+        <div class="ui-col shift">
+          <div class="ui-card ui-stats" style="--f:3"><div><span class="us-ic">${I("file", "sm")}</span><small>Total External Credentials</small><b>1</b></div><div><span class="us-dot"></span><small>Verified</small><b>3</b></div></div>
+          <div class="ui-card ui-claim" data-el="1" style="--f:4"><b>Claim Credentials</b><p>Search our public directory of verified credentials to verify your academic credentials.</p><span class="ui-btn">Claim Your Credential</span></div>
+          <div class="ui-card ui-tabs" style="--f:5"><span class="on">${I("grid", "sm")}<small>Dashboard</small></span><span>${I("file", "sm")}<small>Credentials</small></span><span>${I("gear", "sm")}<small>Settings</small></span></div>
+        </div>
+      </div>
     </div></section>
 
     <section class="s-purple" id="s-schools"><div class="s-wrap">
@@ -402,7 +387,10 @@
 
     /* app section focus */
     const stage = $("#sAppStage");
-    on($(".s-feat"), "pointerover", (e) => { const li = e.target.closest("li"); if (!li || !stage) return; stage.dataset.focus = li.dataset.shot; $$(".s-feat li").forEach((x) => x.classList.toggle("on", x === li)); });
+    const focusEl = (n) => { $$(".s-feat li").forEach((x) => x.classList.toggle("on", x.dataset.el === n)); $$(".ui-card[data-el]", stage || document).forEach((c) => c.classList.toggle("on", c.dataset.el === n)); };
+    on($(".s-feat"), "pointerover", (e) => { const li = e.target.closest("li"); if (li) focusEl(li.dataset.el); });
+    on(stage, "pointerover", (e) => { const c = e.target.closest(".ui-card[data-el]"); if (c) focusEl(c.dataset.el); });
+    if (stage && !reduce) { let k = 0; const iv = setInterval(() => { if (stage.matches(":hover") || $(".s-feat")?.matches(":hover")) return; focusEl(String(k++ % 3)); }, 2600); offs.push(() => clearInterval(iv)); }
 
     /* verification demo */
     function playVerify(el) {

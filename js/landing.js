@@ -134,23 +134,46 @@
           <p class="kg-title" id="kGateTitle">Tap the power button<br>to verify credentials</p>
           <p class="kg-status" id="kGateStatus" role="status" aria-live="polite">Press to begin</p>
           <button class="kg-skip" data-kskip>Skip intro</button></div></div>`}
-      <div class="s-wrap s-hero-in">
-        <div class="h-copy">
-          <h1 class="s-h1">Academic credentials you can <span class="hl">trust<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 2, 197 10"/></svg></span>.</h1>
-          <p class="s-lead">Credenza is a digital wallet for your certificates. Claim your degree, get your WAEC result and send verified proof to any employer or school in one link.</p>
-          <div class="s-ctas"><a class="s-btn lg" href="#${go}">Get started ${I("right", "sm")}</a><a class="s-btn lg ghost" href="#waec-certificate">${I("award", "sm")} Request WAEC certificate</a></div>
-          <div class="h-proof">${["Free to start", "NDPR aligned", "Issuer signed records"].map((t) => `<span>${I("checkCircle", "sm")} ${t}</span>`).join("")}</div>
+      <div class="hx-in" id="hxIn">
+        <div class="hx-decor" aria-hidden="true">
+          <div class="hx-d d1" data-depth="18"><span class="hx-cert"><i class="band"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><b class="seal">${I("check", "sm")}</b></span></div>
+          <div class="hx-d d2" data-depth="-14"><span class="hx-chip">${I("checkCircle", "sm")}<span><b>Verified</b><small>Issuer signature valid</small></span></span></div>
+          <div class="hx-d d3" data-depth="24"><span class="hx-round cap">${I("grad")}</span></div>
+          <div class="hx-d d4" data-depth="-20"><span class="hx-chip grade"><em>A1</em><span><b>WAEC result</b><small>Mathematics</small></span></span></div>
+          <div class="hx-d d5" data-depth="12"><span class="hx-pill">${I("fingerprint", "sm")} NIN matched</span></div>
+          <div class="hx-d d6" data-depth="-10"><span class="hx-round shield">${I("shieldCheck")}</span></div>
         </div>
-        <div class="h-artwrap">${heroArt()}</div>
+        <p class="hx-eyebrow"><span class="kd"></span> Digital credential wallet by Akowe</p>
+        <h1 class="hx-h1">Your academic records,<br><span class="hl">verified<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 2, 197 10"/></svg></span> and ready to share.</h1>
+        <p class="hx-lead">Keep your degree, WAEC result and certificates in one wallet. Share a single link and employers see they are genuine.</p>
+        <div class="hx-ctas"><a class="s-btn lg" href="#${go}">Get started free ${I("right", "sm")}</a><a class="s-btn lg ghost" href="#waec-certificate">${I("award", "sm")} Request WAEC certificate</a></div>
+        <div class="h-proof">${["Free to start", "NDPR aligned", "Issuer signed records"].map((t) => `<span>${I("checkCircle", "sm")} ${t}</span>`).join("")}</div>
       </div>
       </div>
       <div class="s-wrap s-showcase">
-        <div class="s-browser"><div class="sb-bar"><i></i><i></i><i></i><span>credenza.akowe.app/dashboard</span></div>
+        <ol class="ap-steps" id="apSteps" aria-hidden="true"><li data-p="1"><b>1</b> Claim</li><li data-p="2"><b>2</b> Verify</li><li data-p="3"><b>3</b> Share</li></ol>
+        <div class="s-browser ap" id="sApp" role="img" aria-label="Animated demo: a user claims a degree, it is verified by the university, and the user shares it with a link">
+          <div class="sb-bar"><i></i><i></i><i></i><span>credenza.akowe.app/dashboard</span></div>
           <div class="sb-body"><div class="sb-side"><img src="assets/logo.png" alt=""><span class="on">${I("grid", "sm")} Dashboard</span><span>${I("file", "sm")} Credentials</span><span>${I("fileUser", "sm")} Career</span><span>${I("scroll", "sm")} Resumes</span><span>${I("gear", "sm")} Settings</span></div>
-            <div class="sb-main"><div class="sb-h"><div><b>Good morning, Ada</b><small>Manage, claim and verify your credentials in one place.</small></div><span class="sb-cta">${I("checkCircle", "sm")} Claim credential</span></div>
-              <div class="sb-stats">${[["Akowe credentials", 4], ["External", 2], ["Verified", 6]].map(([t, n]) => `<div><small>${t}</small><b data-kcount="${n}">0</b></div>`).join("")}</div>
-              <div class="sb-list">${[["BSc Industrial Mathematics", "Covenant University"], ["WAEC SSCE Result 2014", "WAEC"], ["Business Analytics Nanodegree", "Udacity"]].map(([t, i], k) => `<div style="--d:${k}"><span class="mk-av">${I("file", "sm")}</span><span><b>${t}</b><small>${i}</small></span><em>Verified</em></div>`).join("")}</div>
-              <p class="sb-note">Sample data</p></div></div></div>
+            <div class="sb-main"><div class="sb-h"><div><b>Good morning, Ada</b><small>Manage, claim and verify your credentials in one place.</small></div><span class="sb-cta ap-claim">${I("plus", "sm")} Claim credential</span></div>
+              <div class="sb-stats"><div><small>Akowe credentials</small><b data-ap="a">3</b></div><div><small>External</small><b data-ap="e">2</b></div><div><small>Verified</small><b data-ap="v">5</b></div></div>
+              <div class="sb-list">
+                <div class="ap-new"><span class="mk-av">${I("grad", "sm")}</span><span><b>BSc Industrial Mathematics</b><small>Covenant University · just now</small></span><em>Verified</em><span class="ap-sharebtn">${I("share", "sm")} Share</span></div>
+                ${[["WAEC SSCE Result 2014", "WAEC"], ["Business Analytics Nanodegree", "Udacity"], ["Growth Engineering Certificate", "External upload"]].map(([t, i]) => `<div><span class="mk-av">${I("file", "sm")}</span><span><b>${t}</b><small>${i}</small></span><em>Verified</em></div>`).join("")}
+              </div>
+              <p class="sb-note">Sample data</p>
+            </div></div>
+          <div class="ap-modal"><div class="ap-mbox">
+            <b class="ap-mt">Claim a credential</b><small>Search the Akowe directory with the name on your certificate</small>
+            <div class="ap-search">${I("search", "sm")}<span class="ap-type" data-text="Ifedubem Ezike, Covenant University"></span><i class="ap-caret"></i></div>
+            <div class="ap-res"><div class="r1"><span class="mk-av">${I("grad", "sm")}</span><span><b>EZIKE IFEDUBEM</b><small>BSc Industrial Mathematics · 2019</small></span><em>Match</em></div>
+              <div class="r2"><span class="mk-av">${I("grad", "sm")}</span><span><b>EZIKE IFEDUBEM C.</b><small>BSc Computer Science · 2021</small></span></div></div>
+            <div class="ap-go"><span class="t0">Claim this credential</span><span class="t1"><i class="spin"></i> Checking with Covenant University</span><span class="t2">${I("shieldCheck", "sm")} Verified by issuer</span></div>
+          </div></div>
+          <div class="ap-pop"><b>Share link</b><div class="ap-link">${I("lock", "sm")}<span class="ap-ltype" data-text="credenza.akowe.app/s/7Kq2xd"></span><em class="ap-copy">Copy</em></div><small>Expires in 7 days · view and verify only</small></div>
+          <div class="ap-toast">${I("checkCircle", "sm")} Credential added to your wallet</div>
+          <svg class="ap-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l15 7-6.5 2L10 19z"/></svg>
+        </div>
       </div>
     </section>
 
@@ -314,6 +337,53 @@
       on(gate, "click", (e) => { if (e.target.closest("[data-kskip]")) powerOn(true); });
       timers.push(setTimeout(() => { const b = $("#kPower"); if (b && scrollY < 50) b.focus({ preventScroll: true }); }, 400));
     } else heroCounts();
+
+
+    /* hero decor follows the pointer a little */
+    const hx = $("#hxIn");
+    if (hx && !reduce) {
+      on(hx, "pointermove", (e) => { const r = hx.getBoundingClientRect(); const dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+        $$(".hx-d", hx).forEach((d) => { const k = +d.dataset.depth; d.style.translate = `${dx * k}px ${dy * k}px`; }); });
+    }
+
+    /* animated web app: claim, verify, share, then loop */
+    const app = $("#sApp"), steps = $("#apSteps");
+    let demoStarted = false;
+    function startDemo() {
+      if (!app || demoStarted) return; demoStarted = true;
+      const cur = $(".ap-cursor", app), stat = (k) => $(`[data-ap="${k}"]`, app);
+      const T = (ms, fn) => timers.push(setTimeout(fn, ms));
+      const phase = (n) => { app.dataset.phase = n; $$("li", steps).forEach((li) => li.classList.toggle("on", +li.dataset.p === n)); $$("li", steps).forEach((li) => li.classList.toggle("done", +li.dataset.p < n)); };
+      const move = (sel) => { const t = $(sel, app); if (!t || !cur) return; const b = app.getBoundingClientRect(), r = t.getBoundingClientRect(); cur.style.transform = `translate(${r.left - b.left + r.width * .55}px, ${r.top - b.top + r.height * .55}px)`; };
+      const click = (sel) => { cur.classList.remove("tap"); void cur.offsetWidth; cur.classList.add("tap"); const t = $(sel, app); if (t) { t.classList.add("pressed"); T(220, () => t.classList.remove("pressed")); } };
+      const type = (el, ms) => { const txt = el.dataset.text; let i = 0; el.textContent = ""; const step = Math.max(25, ms / txt.length); const iv = setInterval(() => { el.textContent = txt.slice(0, ++i); if (i >= txt.length) clearInterval(iv); }, step); offs.push(() => clearInterval(iv)); };
+      const bump = (el, to) => { const from = +el.textContent; const t0 = performance.now(); const f = (t) => { const k = Math.min(1, (t - t0) / 700); el.textContent = Math.round(from + (to - from) * k); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); el.classList.add("up"); T(900, () => el.classList.remove("up")); };
+      const reset = () => { app.className = "s-browser ap"; stat("a").textContent = 3; stat("v").textContent = 5; $(".ap-type", app).textContent = ""; $(".ap-ltype", app).textContent = ""; $(".ap-copy", app).textContent = "Copy"; phase(0); };
+      if (reduce) { reset(); app.classList.add("x-added"); stat("a").textContent = 4; stat("v").textContent = 6; phase(3); return; }
+      const run = () => {
+        reset();
+        cur.style.transform = `translate(${app.offsetWidth * .55}px, ${app.offsetHeight * .6}px)`;
+        T(600, () => move(".ap-claim"));
+        T(1600, () => { click(".ap-claim"); phase(1); });
+        T(1900, () => app.classList.add("x-modal"));
+        T(2400, () => type($(".ap-type", app), 1100));
+        T(3700, () => app.classList.add("x-results"));
+        T(4300, () => move(".ap-go"));
+        T(5200, () => { click(".ap-go"); app.classList.add("x-checking"); phase(2); });
+        T(6800, () => { app.classList.remove("x-checking"); app.classList.add("x-verified"); });
+        T(7800, () => { app.classList.remove("x-modal", "x-results", "x-verified"); app.classList.add("x-added", "x-toast"); bump(stat("a"), 4); bump(stat("v"), 6); });
+        T(9300, () => { app.classList.remove("x-toast"); move(".ap-sharebtn"); });
+        T(10300, () => { click(".ap-sharebtn"); const sb = $(".ap-sharebtn", app), pp = $(".ap-pop", app); if (sb && pp) { const ar = app.getBoundingClientRect(), r = sb.getBoundingClientRect(); pp.style.top = (r.bottom - ar.top + 10) + "px"; } app.classList.add("x-pop"); phase(3); type($(".ap-ltype", app), 900); });
+        T(11500, () => move(".ap-copy"));
+        T(12300, () => { click(".ap-copy"); $(".ap-copy", app).textContent = "Copied"; app.classList.add("x-copied"); });
+        T(14000, () => app.classList.remove("x-pop"));
+        T(15200, () => app.classList.add("x-fade"));
+        T(15800, run);
+      };
+      run();
+    }
+    if (heroEl && heroEl.classList.contains("on")) T0(startDemo); else { const mo = new MutationObserver(() => { if (heroEl.classList.contains("on")) { mo.disconnect(); T0(startDemo); } }); if (heroEl) { mo.observe(heroEl, { attributes: true, attributeFilter: ["class"] }); offs.push(() => mo.disconnect()); } }
+    function T0(fn) { timers.push(setTimeout(fn, reduce ? 0 : 1500)); }
 
     /* logo grid cycles through featured schools */
     const N = window.NGA;

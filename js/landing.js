@@ -44,6 +44,58 @@
     </svg>`;
   }
 
+  /* Hero illustration: a graduate beside an oversized verified certificate, with floating proof chips */
+  const heroArt = () => `<svg class="h-art" viewBox="0 0 560 540" role="img" aria-label="Illustration of a graduate holding a phone beside a verified certificate">
+    <defs>
+      <linearGradient id="haBlob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f5f3"/><stop offset="1" stop-color="#efe3f5"/></linearGradient>
+      <linearGradient id="haGown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#008081"/><stop offset="1" stop-color="#00595a"/></linearGradient>
+      <linearGradient id="haBand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#008081"/><stop offset="1" stop-color="#45005D"/></linearGradient>
+    </defs>
+    <path class="ha-blob" fill="url(#haBlob)" d="M300 40c98 6 196 70 220 168 24 99-32 196-118 252-86 57-208 76-300 30C10 444-14 330 20 238 54 146 120 90 186 62c36-15 72-24 114-22z"/>
+    <circle cx="470" cy="96" r="6" fill="#45005D" opacity=".5"/><circle cx="62" cy="150" r="4" fill="#008081" opacity=".6"/><circle cx="512" cy="372" r="9" fill="none" stroke="#008081" stroke-width="2" opacity=".5"/>
+    <path d="M40 470 Q 280 420 520 470" fill="none" stroke="#bfe0df" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <ellipse cx="300" cy="488" rx="200" ry="14" fill="#0d1b1e" opacity=".07"/>
+
+    <g class="ha-cert"><g transform="rotate(-5 330 250)">
+      <rect x="210" y="110" width="250" height="300" rx="18" fill="#fff" stroke="#d5e6e6"/>
+      <rect x="210" y="110" width="250" height="56" rx="18" fill="url(#haBand)"/><rect x="210" y="146" width="250" height="20" fill="url(#haBand)"/>
+      <text x="335" y="145" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="14" font-weight="700" letter-spacing="2">CERTIFICATE</text>
+      <rect x="250" y="190" width="170" height="10" rx="5" fill="#e6efef"/>
+      <rect x="275" y="212" width="120" height="14" rx="7" fill="#0d1b1e" opacity=".85"/>
+      <rect x="240" y="242" width="190" height="7" rx="3.5" fill="#e6efef"/><rect x="255" y="258" width="160" height="7" rx="3.5" fill="#e6efef"/><rect x="270" y="274" width="130" height="7" rx="3.5" fill="#e6efef"/>
+      <path d="M244 360 q14 -18 28 0 t28 0" fill="none" stroke="#60666B" stroke-width="2" stroke-linecap="round"/><rect x="240" y="370" width="70" height="2" fill="#cfdcdc"/>
+      <g class="ha-seal"><path d="M392 360 l-10 40 l14 -8 l8 14 l6 -38z M414 360 l10 40 l-14 -8 l-8 14 l-6 -38z" fill="#45005D" opacity=".85"/>
+        <circle cx="403" cy="350" r="28" fill="#45005D"/><circle cx="403" cy="350" r="21" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <path d="M393 351 l7 7 l13 -15" fill="none" stroke="#7ff0e0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </g></g>
+
+    <g class="ha-person">
+      <path d="M118 478 l6 -110 h20 l-2 110z M156 478 l-2 -110 h20 l8 110z" fill="#1d2a33"/>
+      <path d="M112 482 h34 v-10 h-26z M158 482 h36 l-6 -10 h-30z" fill="#0d1b1e"/>
+      <path d="M100 384 C100 300 112 252 150 246 C188 252 202 300 200 384 Z" fill="url(#haGown)"/>
+      <path d="M134 250 l16 30 l16 -30" fill="none" stroke="#7ff0e0" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="140" y="222" width="20" height="28" rx="8" fill="#7a4a2b"/>
+      <ellipse cx="150" cy="200" rx="30" ry="33" fill="#8d5a36"/>
+      <path d="M121 196 c0 -26 14 -40 30 -40 c18 0 30 14 30 36 c-10 -12 -26 -16 -40 -14 c-8 2 -14 8 -20 18z" fill="#1b1310"/>
+      <circle cx="140" cy="203" r="2.6" fill="#1b1310"/><circle cx="162" cy="203" r="2.6" fill="#1b1310"/>
+      <path d="M142 216 q9 7 18 0" fill="none" stroke="#1b1310" stroke-width="2.2" stroke-linecap="round"/>
+      <g class="ha-cap"><path d="M106 162 l46 -20 l46 20 l-46 20z" fill="#45005D"/><path d="M124 170 v16 c16 10 40 10 56 0 v-16 l-28 12z" fill="#2c0040"/>
+        <path d="M152 162 l34 10 v26" fill="none" stroke="#f2c14e" stroke-width="2.5" stroke-linecap="round"/><circle cx="186" cy="200" r="4" fill="#f2c14e"/></g>
+      <path d="M194 286 C206 318 220 326 236 318" fill="none" stroke="#006b6c" stroke-width="20" stroke-linecap="round"/>
+      <g class="ha-phone" transform="rotate(-8 246 300)"><rect x="226" y="262" width="40" height="72" rx="8" fill="#0d1b1e"/><rect x="230" y="268" width="32" height="60" rx="5" fill="#fff"/>
+        <rect x="234" y="274" width="24" height="12" rx="3" fill="#008081"/><rect x="234" y="292" width="24" height="5" rx="2.5" fill="#e6efef"/><rect x="234" y="302" width="18" height="5" rx="2.5" fill="#e6efef"/><circle cx="246" cy="318" r="5" fill="#1FA564"/></g>
+      <circle cx="238" cy="320" r="10" fill="#8d5a36"/>
+      <path d="M104 300 C88 330 92 360 110 372" fill="none" stroke="#006b6c" stroke-width="20" stroke-linecap="round"/>
+    </g>
+
+    <g class="ha-plant"><path d="M478 478 h44 l-6 -34 h-32z" fill="#45005D"/><path d="M500 444 C496 410 476 398 462 400 C470 414 484 426 500 444 M500 444 C504 404 522 388 538 390 C530 410 516 428 500 444 M500 444 C500 420 500 400 504 380" fill="#1FA564" stroke="#178a52" stroke-width="2"/></g>
+
+    <g class="ha-chip c1"><rect x="372" y="54" width="158" height="52" rx="14" fill="#fff" stroke="#d5e6e6"/><circle cx="398" cy="80" r="13" fill="#e5f6ed"/><path d="M392 80 l4 4 l8 -9" fill="none" stroke="#1FA564" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="420" y="77" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#0d1b1e">Verified</text><text x="420" y="93" font-family="Inter,sans-serif" font-size="10.5" fill="#60666B">Issuer signature valid</text></g>
+    <g class="ha-chip c2"><rect x="28" y="286" width="132" height="50" rx="14" fill="#fff" stroke="#d5e6e6"/><rect x="40" y="298" width="26" height="26" rx="8" fill="#f3e9f7"/><text x="53" y="315" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#45005D">A1</text><text x="76" y="307" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0d1b1e">WAEC result</text><text x="76" y="322" font-family="Inter,sans-serif" font-size="10.5" fill="#60666B">Mathematics</text></g>
+    <g class="ha-chip c3"><rect x="400" y="430" width="0" height="0"/><g transform="translate(26 400)"><rect width="140" height="46" rx="23" fill="#0d1b1e"/><circle cx="23" cy="23" r="12" fill="#008081"/><path d="M18 23 a5 5 0 0 1 10 0 v4 h-10z M20 23 v-3 a3 3 0 0 1 6 0 v3" fill="none" stroke="#fff" stroke-width="1.8"/><text x="44" y="28" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#fff">NIN matched</text></g></g>
+    <g class="ha-chip c4"><g transform="translate(470 210)"><circle r="30" fill="#fff" stroke="#d5e6e6"/><path d="M0 -16 l14 6 v8 c0 10 -6 17 -14 20 c-8 -3 -14 -10 -14 -20 v-8z" fill="#008081"/><path d="M-6 0 l4 4 l8 -9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  </svg>`;
+
   /* Small product mockups used inside bento cards */
   const mockClaim = (I) => `<div class="mk mk-claim"><div class="mk-h">${I("search", "sm")}<span>Ifedubem Ezike · Covenant University · 2019</span></div>
     <div class="mk-res"><span class="mk-av">${I("grad", "sm")}</span><span><b>EZIKE IFEDUBEM</b><small>BSc Industrial Mathematics</small></span><em class="ok">Match</em></div>
@@ -69,7 +121,7 @@
     </div></header>
 
     <section class="s-hero ${powered() ? "on" : ""}" id="kHero">
-      <canvas class="s-ribbon" id="sRibbon" aria-hidden="true"></canvas>
+      <div class="h-aura" aria-hidden="true"><i></i><i></i><i></i></div>
       ${powered() ? "" : `<div class="k-gate" id="kGate"><div class="kg-in">
           <span class="kg-brand">Akowe Credenza</span>
           <button class="kg-power" id="kPower" aria-label="Power on and verify credentials">
@@ -81,9 +133,14 @@
           <p class="kg-status" id="kGateStatus" role="status" aria-live="polite">Press to begin</p>
           <button class="kg-skip" data-kskip>Skip intro</button></div></div>`}
       <div class="s-wrap s-hero-in">
-        <p class="s-kicker">Institutions searchable on Credenza: <b><span data-kcount="${inst}">0</span>+</b></p>
-        <h1 class="s-h1"><span class="dark">Academic credentials you can trust.</span> <span class="tone">Claim degrees, request WAEC results and share verified proof with any employer or school, from one wallet.</span></h1>
-        <div class="s-ctas"><a class="s-btn lg" href="#${go}">Get started ${I("right", "sm")}</a><a class="s-btn lg ghost" href="#waec-certificate">${I("award", "sm")} Request WAEC certificate</a></div>
+        <div class="h-copy">
+          <p class="s-kicker"><span class="kd"></span> <b><span data-kcount="${inst}">0</span>+</b> institutions searchable on Credenza</p>
+          <h1 class="s-h1">Academic credentials you can <span class="hl">trust<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 2, 197 10"/></svg></span>.</h1>
+          <p class="s-lead">Claim degrees, request WAEC results and share verified proof with any employer or school, all from one wallet.</p>
+          <div class="s-ctas"><a class="s-btn lg" href="#${go}">Get started ${I("right", "sm")}</a><a class="s-btn lg ghost" href="#waec-certificate">${I("award", "sm")} Request WAEC certificate</a></div>
+          <div class="h-proof">${["Free to start", "NDPR aligned", "Issuer signed records"].map((t) => `<span>${I("checkCircle", "sm")} ${t}</span>`).join("")}</div>
+        </div>
+        <div class="h-artwrap">${heroArt()}</div>
       </div>
       <div class="s-wrap s-showcase">
         <div class="s-browser"><div class="sb-bar"><i></i><i></i><i></i><span>credenza.akowe.app/dashboard</span></div>
@@ -104,11 +161,11 @@
     <section class="s-sec" id="s-products"><div class="s-wrap">
       <h2 class="s-h2 reveal-k"><span class="dark">One wallet for every credential.</span> <span class="tone">Store, claim, verify and share your academic records, with every step checked against the issuing institution.</span></h2>
       <div class="s-bento">
-        <article class="s-card c-claim reveal-k"><div class="sc-txt"><h3>Claim records from the Akowe directory</h3><p>Search with the name on your certificate and claim matching records in minutes.</p></div>${mockClaim(I)}<a class="sc-plus" href="#${st.session ? "claim" : "signup"}" aria-label="Claim a credential">${I("plus", "sm")}</a></article>
-        <article class="s-card c-waec reveal-k"><div class="sc-txt"><h3>Request WAEC results and certificates</h3><p>Verified results land in your wallet. Certificate requests are tracked to completion.</p></div>${mockSlip(I)}<a class="sc-plus" href="#waec" aria-label="WAEC services">${I("plus", "sm")}</a></article>
-        <article class="s-card c-share reveal-k"><div class="sc-txt"><h3>Share proof in one link</h3><p>Expiring, revocable links replace attachments and forged copies.</p></div>${mockShare(I)}<a class="sc-plus" href="#${go}" aria-label="Share credentials">${I("plus", "sm")}</a></article>
-        <article class="s-card c-nin reveal-k"><div class="sc-txt"><h3>Verify your identity once</h3><p>Your NIN confirms every claimed record really belongs to you.</p></div>${mockNin(I)}<a class="sc-plus" href="#${go}" aria-label="Verify identity">${I("plus", "sm")}</a></article>
-        <article class="s-card c-cv reveal-k"><div class="sc-txt"><h3>Build a resume from verified records</h3><p>Classic and modern templates, live preview and optional AI help.</p></div>${mockResume()}<a class="sc-plus" href="#${st.session ? "resumes" : "signup"}" aria-label="Resume builder">${I("plus", "sm")}</a></article>
+        <article class="s-card c-claim reveal-k"><div class="sc-txt"><h3>Claim records from the Akowe directory</h3><p>Search with the name on your certificate and claim matching records in minutes.</p></div>${mockClaim(I)}<a class="sc-go" href="#${st.session ? "claim" : "signup"}">Claim a credential ${I("arrowR", "sm")}</a></article>
+        <article class="s-card c-waec reveal-k"><div class="sc-txt"><h3>Request WAEC results and certificates</h3><p>Verified results land in your wallet. Certificate requests are tracked to completion.</p></div>${mockSlip(I)}<a class="sc-go" href="#waec">WAEC services ${I("arrowR", "sm")}</a></article>
+        <article class="s-card c-share reveal-k"><div class="sc-txt"><h3>Share proof in one link</h3><p>Expiring, revocable links replace attachments and forged copies.</p></div>${mockShare(I)}<a class="sc-go" href="#${go}">Share credentials ${I("arrowR", "sm")}</a></article>
+        <article class="s-card c-nin reveal-k"><div class="sc-txt"><h3>Verify your identity once</h3><p>Your NIN confirms every claimed record really belongs to you.</p></div>${mockNin(I)}<a class="sc-go" href="#${go}">Verify identity ${I("arrowR", "sm")}</a></article>
+        <article class="s-card c-cv reveal-k"><div class="sc-txt"><h3>Build a resume from verified records</h3><p>Classic and modern templates, live preview and optional AI help.</p></div>${mockResume()}<a class="sc-go" href="#${st.session ? "resumes" : "signup"}">Resume builder ${I("arrowR", "sm")}</a></article>
       </div>
     </div></section>
 
@@ -130,7 +187,6 @@
     </div></section>
 
     <section class="s-sec s-burst-sec"><div class="s-wrap">
-      <canvas class="s-burst reveal-k" id="sBurst" aria-hidden="true"></canvas>
       <h2 class="s-h2 reveal-k"><span class="dark">Built for every stage of the academic journey.</span> <span class="tone">From secondary school results to postgraduate degrees, one record that follows you.</span></h2>
       <div class="s-aud">${[["grad", "Graduates and job seekers", "Keep every certificate in one verified wallet and apply with proof employers can check.", "Create your wallet", `#${go}`], ["school", "Schools and institutions", "Digitise archived graduation lists and stop answering verification requests by hand.", "Join the Database Program", `#${st.session ? "claim-database-program" : "signup"}`], ["brief", "Employers and admissions", "Open a share link and see the record and its verification status in seconds.", "How verification works", "#s-security"]].map(([ic, t, d, c, h]) => `<a class="s-audc reveal-k" href="${h}" ${h.startsWith("#s-") ? "data-scroll" : ""}><span class="sa-ic">${I(ic)}</span><b>${t}</b><p>${d}</p><span class="sa-go">${c} ${I("right", "sm")}</span></a>`).join("")}</div>
       <div class="s-stats reveal-k">${[[`${inst}+`, "Institutions in directory search"], [`${N.schools.length}`, "Featured institutions on the map"], ["3", "Credential types: degrees, WAEC, certificates"], ["1 link", "To share and verify a record"]].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join("")}</div>

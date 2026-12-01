@@ -974,5 +974,24 @@
     if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-go][tabindex]")) { e.preventDefault(); e.target.click(); }
   });
 
+  /* Accessibility: connect each field label to its control so screen readers announce it and clicking the label focuses the field */
+  let fieldSeq = 0;
+  const linkLabels = (root) => {
+    root.querySelectorAll(".field").forEach((f) => {
+      const l = f.querySelector(":scope > label:not([for]), :scope > .row > label:not([for]), :scope > span.label");
+      if (!l) return;
+      const ctrls = [...f.querySelectorAll("input:not([type=hidden]), select, textarea")];
+      if (!ctrls.length) return;
+      if (!l.id) l.id = "lbl-" + ++fieldSeq;
+      const choice = ctrls.every((c) => c.type === "radio" || c.type === "checkbox") && ctrls.length > 1;
+      if (choice) { const g = ctrls[0].closest("div:not(.field)") || f; g.setAttribute("role", ctrls[0].type === "radio" ? "radiogroup" : "group"); g.setAttribute("aria-labelledby", l.id); return; }
+      const c = ctrls[0];
+      if (!c.id) c.id = "fld-" + (c.name ? c.name.replace(/[^a-zA-Z0-9_-]/g, "-") + "-" : "") + ++fieldSeq;
+      if (l.tagName === "LABEL") l.htmlFor = c.id; else c.setAttribute("aria-labelledby", l.id);
+    });
+  };
+  new MutationObserver(() => linkLabels(document)).observe(document.body, { childList: true, subtree: true });
+
   render();
+  linkLabels(document);
 }

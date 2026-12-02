@@ -220,14 +220,27 @@
       <div class="s-acc reveal-k">${FAQ.map(([q, a], i) => `<details ${i === 0 ? "open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
     </div></section>
 
-    <section class="s-cta"><div class="s-cta-band reveal-k"><canvas class="s-burst" id="sBurst" aria-hidden="true"></canvas><div class="s-wrap s-cta-in">
-      <h2 class="s-cta-h">Your certificates, verified and ready to share.</h2>
-      <p>Create a free wallet today. No payment details needed.</p>
-      <div class="s-ctas"><a class="s-btn lg white" href="#${go}">Create your free wallet ${I("right", "sm")}</a><a class="s-btn lg line" href="#waec-certificate">${I("award", "sm")} Request WAEC certificate as a guest</a></div>
-      <form class="s-news" id="kNews" novalidate><b>Get product updates</b><div class="kn-row"><input class="input" type="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email"><button class="s-btn" type="submit">Subscribe</button></div><p class="kn-msg" role="status" aria-live="polite"></p></form>
+    <section class="s-cta"><div class="s-cta-band reveal-k"><div class="cta-grid">
+      <div class="cta-copy">
+        <p class="cta-kicker"><span class="kd"></span> Get started today</p>
+        <h2 class="s-cta-h">Your certificates, <span>verified</span> and ready to share.</h2>
+        <p class="cta-sub">Create a free wallet in about two minutes. Claim your degree, add your WAEC result and send proof to anyone with one link.</p>
+        <div class="s-ctas"><a class="s-btn lg mint" href="#${go}">Create your free wallet ${I("right", "sm")}</a><a class="s-btn lg line" href="#waec-certificate">${I("award", "sm")} Request WAEC certificate</a></div>
+        <ul class="cta-ticks">${["No payment details needed", "Web and mobile app", "NDPR aligned"].map((t) => `<li>${I("checkCircle", "sm")} ${t}</li>`).join("")}</ul>
+      </div>
+      <div class="cta-art" aria-hidden="true">
+        <div class="ca-ring"></div>
+        <div class="ca-card ca-waec"><div class="cw-h"><img src="assets/waec.webp" alt=""><span><b>WAEC SSCE</b><small>May/June 2014</small></span></div>${[["English Language", "B3"], ["Mathematics", "A1"], ["Physics", "B2"]].map(([a, g]) => `<div class="cw-r"><span>${a}</span><b>${g}</b></div>`).join("")}</div>
+        <div class="ca-card ca-degree"><div class="cd-band"><span>${I("grad", "sm")}</span><b>Covenant University</b></div>
+          <div class="cd-body"><small>Bachelor of Science</small><b>Industrial Mathematics</b><div class="cd-kv"><span><small>Holder</small>Ifedubem Ezike</span><span><small>Class</small>Second Class Upper</span></div>
+          <div class="cd-foot"><span class="cd-ok">${I("shieldCheck", "sm")} Verified by issuer</span><span class="cd-seal">${I("check", "sm")}</span></div></div></div>
+        <div class="ca-chip ca-link">${I("lock", "sm")}<span>credenza.akowe.app/s/7Kq2xd</span><em>Copied</em></div>
+        <div class="ca-chip ca-nin">${I("fingerprint", "sm")} NIN matched</div>
+      </div>
     </div></div></section>
 
     <footer class="s-foot"><div class="s-wrap">
+      <form class="s-news" id="kNews" novalidate><div><b>Get product updates</b><small>New features and WAEC service news, once a month at most.</small></div><div class="kn-row"><input class="input" type="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email"><button class="s-btn mint" type="submit">Subscribe</button></div><p class="kn-msg" role="status" aria-live="polite"></p></form>
       <div class="sf-top"><div><img src="assets/logo.png" alt="Akowe Credenza" class="sf-logo"><p>Part of the Akowe platform for credentialing and digital identity. Credenza adheres to NDPR standards for data security and privacy.</p></div>
         <div><b>Products</b><a href="#${go}">Credential wallet</a><a href="#${st.session ? "claim" : "signup"}">Claim a credential</a><a href="#waec">WAEC services</a><a href="#${st.session ? "resumes" : "signup"}">Resume builder</a></div>
         <div><b>Company</b><a href="#s-schools" data-scroll>Schools</a><a href="#s-app" data-scroll>Mobile app</a><a href="#gitex">GITEX Nigeria</a></div>

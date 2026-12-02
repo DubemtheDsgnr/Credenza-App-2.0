@@ -821,3 +821,13 @@ TYPE: Inter throughout, 300 to 700
 .k-site:hover { background: var(--soft); }
 .k-site svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 640px) { .k-site { font-size: 0; gap: 0; padding: 8px; } .k-site svg { width: 16px; height: 16px; } }
+
+/* official university logos */
+.lg-crest:has(img) { width: 40px; height: 40px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+.lg-crest img { width: 34px; height: 34px; object-fit: contain; }
+.ng-pin.has-logo .b-bg { fill: #fff !important; }
+.ng-pin.has-logo .b-txt, .ng-pin.has-logo .b-ring { display: none; }
+.ks-b.has-logo { background: #fff !important; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+.ks-b.has-logo img { width: 28px; height: 28px; object-fit: contain; }
+.kt-badge.has-logo { background: #fff !important; box-shadow: 0 0 0 1px var(--line); }
+.kt-badge.has-logo img { width: 28px; height: 28px; object-fit: contain; }

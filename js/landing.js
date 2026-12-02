@@ -194,7 +194,7 @@
       <div class="k-mapgrid">
         <div class="k-mapwrap reveal-k" id="kMap">${mapSVG()}<div class="k-tip" id="kTip" role="status" aria-live="polite"><span class="kt-badge"></span><div><b></b><small></small></div></div></div>
         <aside class="k-schools reveal-k"><h3>Find your school</h3><p>A selection of the institutions you can search on Credenza. Hover or tap a school to see it on the map.</p>
-          <div class="k-slist">${N.schools.map((s, i) => `<div class="k-srow"><button class="k-school" data-i="${i}"><span class="ks-b" style="background:${s.color}">${esc(s.short)}</span><span><b>${esc(s.name)}</b><small>${esc(s.city)}</small></span></button><a class="k-site" href="${s.url}" target="_blank" rel="noopener" aria-label="Visit the ${esc(s.name)} website">${esc(s.url.replace(/^https?:\/\/(www\.)?/, ""))} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>`).join("")}</div></aside>
+          <div class="k-slist">${N.schools.map((s, i) => `<div class="k-srow"><button class="k-school" data-i="${i}">${s.logo ? `<span class="ks-b has-logo"><img src="${s.logo}" alt="" loading="lazy"></span>` : `<span class="ks-b" style="background:${s.color}">${esc(s.short)}</span>`}<span><b>${esc(s.name)}</b><small>${esc(s.city)}</small></span></button><a class="k-site" href="${s.url}" target="_blank" rel="noopener" aria-label="Visit the ${esc(s.name)} website">${esc(s.url.replace(/^https?:\/\/(www\.)?/, ""))} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>`).join("")}</div></aside>
       </div>
     </div></section>
 
@@ -421,13 +421,13 @@
       wrap.classList.add("play");
       const tip = $("#kTip");
       /* optional real logos: add a file to assets/schools/ and set that school's "logo" path in js/nigeria.js */
-      N.schools.forEach((s, i) => { if (!s.logo) return; const img = new Image(); img.onload = () => { const el = $(`.ng-pin[data-i="${i}"] .b-logo`); if (el) { el.setAttribute("href", img.src); el.style.display = ""; } }; img.src = s.logo; });
+      N.schools.forEach((s, i) => { if (!s.logo) return; const img = new Image(); img.onload = () => { const el = $(`.ng-pin[data-i="${i}"] .b-logo`); if (el) { el.setAttribute("href", img.src); el.style.display = ""; const pin = el.closest(".ng-pin"); pin.classList.add("has-logo"); }  }; img.src = s.logo; });
       const show = (i, sticky) => {
         const s = N.schools[i]; if (!s || !tip) return;
         $$(".ng-pin").forEach((p) => p.classList.toggle("hot", +p.dataset.i === i));
         $$(".k-school").forEach((b) => b.classList.toggle("hot", +b.dataset.i === i));
         tip.querySelector("b").textContent = s.name; tip.querySelector("small").textContent = `${s.city} · searchable on Credenza`;
-        const kb = tip.querySelector(".kt-badge"); kb.textContent = s.short; kb.style.background = s.color;
+        const kb = tip.querySelector(".kt-badge"); kb.classList.toggle("has-logo", !!s.logo); if (s.logo) { kb.innerHTML = `<img src="${s.logo}" alt="">`; } else { kb.textContent = s.short; kb.style.background = s.color; }
         const pin = $(`.ng-pin[data-i="${i}"]`), r = wrap.getBoundingClientRect(), pr = pin.getBoundingClientRect();
         const x = pr.left - r.left + pr.width / 2, y = pr.top - r.top;
         const tw = tip.offsetWidth || 230; tip.style.left = Math.max(tw / 2 + 10, Math.min(r.width - tw / 2 - 10, x)) + "px"; tip.style.top = Math.max(80, y) + "px";

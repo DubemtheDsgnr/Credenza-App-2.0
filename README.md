@@ -2,7 +2,7 @@
 
 A professional redesign of Akowe Credenza, the digital credential wallet. Built with HTML, CSS and JavaScript: an animated landing page with a map of Nigeria, plus flows to claim credentials, verify identity, request WAEC results and build resumes.
 
-**Live site:** https://dubemthedsgnr.github.io/Credenza-App-2.0/
+**Live site:** https://credenzaapp20.vercel.app
 
 ## About this build
 

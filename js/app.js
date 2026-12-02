@@ -2,7 +2,7 @@
    A single page app with hash routes (#dashboard, #claim, #cert-cbsc ...).
    Data lives in memory and, where the browser allows, in localStorage, so the demo survives a refresh. */
 {
-  const KEY = "credenza-demo-v3";
+  const KEY = "credenza-demo-v4";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -16,7 +16,7 @@
 
   /* ---------------- store ---------------- */
   let S;
-  const load = () => { try { const raw = localStorage.getItem(KEY); if (raw) { const d = JSON.parse(raw); if (d && d.version === 3) return d; } } catch (e) {} return window.CREDENZA_SEED(); };
+  const load = () => { try { const raw = localStorage.getItem(KEY); if (raw) { const d = JSON.parse(raw); if (d && d.version === 4) return d; } } catch (e) {} return window.CREDENZA_SEED(); };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   S = load();
   const T = { claim: null, waec: null, certReq: null, careerDraft: null, credView: "grid", credTab: "akowe", redirect: null, chat: [], chatOpen: false };
@@ -385,7 +385,7 @@
       <div class="section-label">Academic Details</div>
       <div class="grid-2">${fld("Year of Graduation", sel("graduationYear", years(1970), d.graduationYear || "", "e.g. 2021"))}${fld("Institution", combo("institution", "Search or enter Institution", d.institution || ""), true, "institution")}
         ${fld("Department", inp("department", "e.g. Computer Science", d.department || ""))}${fld("Course of Study", inp("course", "e.g. Software Engineering", d.course || ""))}</div>
-      <p class="hint">Try the demo record: Ifedubem Ezike, Covenant University, 2019.</p>
+      <p class="hint">Try the demo record: Tobenna Nwosu, University of Benin, 2018.</p>
       <button class="btn lg block" type="submit">${I("search", "sm")} Search and claim credential</button></form></div>`);
   });
   route("claim-results", { auth: true, title: "Search results" }, () => {

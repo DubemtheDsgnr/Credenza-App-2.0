@@ -19,9 +19,9 @@
       <rect x="202" y="80" width="166" height="342" rx="26" fill="#f7fafa"/>
       <rect x="260" y="68" width="50" height="8" rx="4" fill="#2e5252"/>
       <text x="218" y="116" font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="${INK}">My credentials</text>
-      ${card(216, 130, 138, 78, TEAL, "BSc Degree", "Covenant University", true)}
+      ${card(216, 130, 138, 78, TEAL, "BSc Degree", "University of Benin", true)}
       ${card(216, 220, 138, 56, WHITE, "WAEC Result", "Verified", false)}
-      ${card(216, 288, 138, 56, WHITE, "Nanodegree", "Udacity", false)}
+      ${card(216, 288, 138, 56, WHITE, "Certificate", "Lagos Business School", false)}
       <rect x="216" y="360" width="138" height="38" rx="19" fill="${TEAL}"/>
       <text x="285" y="384" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="${WHITE}">Share credential</text>
       <path class="draw-check d2" pathLength="1" d="M334 244 l5 5 l9 -10 M334 312 l5 5 l9 -10" fill="none" stroke="${TEAL}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>

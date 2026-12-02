@@ -6,14 +6,14 @@
 
   window.CREDENZA_SEED = function () {
     return {
-      version: 3,
+      version: 4,
       session: null, // set on login
       pendingSignup: null,
       user: {
         id: "udemo",
-        firstName: "Ifedubem",
+        firstName: "Tobenna",
         middleName: "",
-        lastName: "Ezike",
+        lastName: "Nwosu",
         email: "demo@credenza.app",
         password: "Credenza123!",
         phone: "+2348000000000",
@@ -30,34 +30,34 @@
         { id: "fpro", name: "Professional", description: "Certifications", color: "#7c3aed" },
       ],
       credentials: [
-        { id: "cbsc", provider: "akowe", name: "BSc Industrial Mathematics", institution: "Covenant University", degree: "BSc", course: "Industrial Mathematics", grade: "Second Class Upper", issuedBy: "Covenant University", issued: "2019-07-11", folderId: "funi", status: "VERIFIED", holder: "Ifedubem Ezike" },
-        { id: "cuda", provider: "akowe", name: "Business Analytics Nanodegree", institution: "Udacity", degree: "Nanodegree", course: "Business Analytics", grade: "Completed", issuedBy: "Udacity", issued: "2021-03-02", folderId: "fpro", status: "VERIFIED", holder: "Ifedubem Ezike" },
-        { id: "cgrw", provider: "akowe", name: "Growth Engineering Certificate", institution: "Akowe Academy", degree: "Certificate", course: "Growth Engineering", grade: "Pass", issuedBy: "Akowe", issued: "2023-05-18", folderId: "fpro", status: "VERIFIED", holder: "Ifedubem Ezike" },
-        { id: "cwaec", provider: "waec", name: "WAEC SSCE Result 2014", institution: "WAEC", degree: "SSCE", course: "May/June", grade: "9 credits", issuedBy: "WAEC", issued: "2014-07-14", folderId: null, status: "PENDING", holder: "Ifedubem Ezike" },
+        { id: "cbsc", provider: "akowe", name: "BSc Computer Science", institution: "University of Benin", degree: "BSc", course: "Computer Science", grade: "Second Class Upper", issuedBy: "University of Benin", issued: "2018-11-20", folderId: "funi", status: "VERIFIED", holder: "Tobenna Nwosu" },
+        { id: "cuda", provider: "akowe", name: "Data Analytics Certificate", institution: "Lagos Business School", degree: "Certificate", course: "Data Analytics", grade: "Completed", issuedBy: "Lagos Business School", issued: "2021-03-02", folderId: "fpro", status: "VERIFIED", holder: "Tobenna Nwosu" },
+        { id: "cgrw", provider: "akowe", name: "Project Management Certificate", institution: "Akowe Academy", degree: "Certificate", course: "Project Management", grade: "Pass", issuedBy: "Akowe", issued: "2023-05-18", folderId: "fpro", status: "VERIFIED", holder: "Tobenna Nwosu" },
+        { id: "cwaec", provider: "waec", name: "WAEC SSCE Result 2012", institution: "WAEC", degree: "SSCE", course: "May/June", grade: "9 credits", issuedBy: "WAEC", issued: "2012-08-10", folderId: null, status: "PENDING", holder: "Tobenna Nwosu" },
       ],
       applications: [],
       career: {
         isPublic: true,
-        general: { firstName: "Ifedubem", middleName: "", lastName: "Ezike", email: "demo@credenza.app", phone: "+2348000000000", title: "Lead Product Designer", location: "Lagos, Nigeria", summary: "Product designer with 5+ years shipping user focused products across EdTech, Fintech and digital credentialing." },
-        educations: [{ institution: "Covenant University", degree: "BSc", field: "Industrial Mathematics", start: "2014", end: "2019", description: "" }],
+        general: { firstName: "Tobenna", middleName: "", lastName: "Nwosu", email: "demo@credenza.app", phone: "+2348000000000", title: "Software Engineer", location: "Abuja, Nigeria", summary: "Software engineer with experience building web and mobile products for logistics and financial services." },
+        educations: [{ institution: "University of Benin", degree: "BSc", field: "Computer Science", start: "2013", end: "2018", description: "" }],
         work: [
-          { company: "Akowe", role: "Lead Product Designer", location: "Lagos", start: "2022", end: "", current: true, description: "Leading design for Issuance, Verify and Credenza." },
-          { company: "Boostmate", role: "Product QA and Feature Testing", location: "Remote", start: "2026", end: "", current: true, description: "Feature testing and QA." },
+          { company: "Brightline Technologies", role: "Software Engineer", location: "Abuja", start: "2022", end: "", current: true, description: "Builds and maintains customer facing web applications." },
+          { company: "Northwind Labs", role: "Frontend Developer", location: "Remote", start: "2019", end: "2022", current: false, description: "Built dashboards and internal tools." },
         ],
         volunteer: [],
-        skills: [{ category: "Design", skills: "Product strategy, UX research, Usability testing, Figma" }],
-        projects: [{ name: "Akowe Credenza", url: "https://credenza.akowe.app", description: "Credential wallet for students and graduates." }],
-        certifications: [{ name: "Business Analytics Nanodegree", issuer: "Udacity", date: "2021" }],
+        skills: [{ category: "Engineering", skills: "JavaScript, React, Node.js, SQL" }],
+        projects: [{ name: "Route Planner", url: "https://example.com", description: "Delivery route planning tool for small logistics teams." }],
+        certifications: [{ name: "Data Analytics Certificate", issuer: "Lagos Business School", date: "2021" }],
         languages: [{ language: "English", proficiency: "Native" }],
       },
-      resumes: [{ id: "r1", title: "Product Designer Resume", template: "classic", color: "#1e293b", updatedAt: iso(today), fromProfile: true }],
+      resumes: [{ id: "r1", title: "Software Engineer Resume", template: "classic", color: "#1e293b", updatedAt: iso(today), fromProfile: true }],
     };
   };
 
   /* Sample academic directory used by the claim search. */
   window.CREDENZA_DIRECTORY = [
-    { id: "akw_cu_2019_0142", name: "EZIKE IFEDUBEM", institution: "Covenant University", faculty: "Engineering", department: "Mathematics", course: "Industrial Mathematics", degree: "BSc", grade: "Second Class Upper", year: "2019" },
-    { id: "akw_cu_2019_0377", name: "EZIKE IFEDUBEM C.", institution: "Covenant University", faculty: "Science and Technology", department: "Computer and Information Sciences", course: "Computer Science", degree: "BSc", grade: "First Class", year: "2019" },
+    { id: "akw_uniben_2018_0142", name: "NWOSU TOBENNA", institution: "University of Benin", faculty: "Physical Sciences", department: "Computer Science", course: "Computer Science", degree: "BSc", grade: "Second Class Upper", year: "2018" },
+    { id: "akw_uniben_2018_0377", name: "NWOSU TOBENNA K.", institution: "University of Benin", faculty: "Physical Sciences", department: "Physics", course: "Physics", degree: "BSc", grade: "First Class", year: "2018" },
     { id: "akw_unilag_2018_2210", name: "ADEYEMI TOLUWANI GRACE", institution: "University of Lagos", faculty: "Social Sciences", department: "Economics", course: "Economics", degree: "BSc", grade: "Second Class Upper", year: "2018" },
     { id: "akw_ui_2020_0911", name: "OKAFOR CHIDINMA ADA", institution: "University of Ibadan", faculty: "Arts", department: "English", course: "English Language", degree: "BA", grade: "Second Class Upper", year: "2020" },
     { id: "akw_unn_2017_0420", name: "EZE EMEKA JOHN", institution: "University of Nigeria, Nsukka", faculty: "Engineering", department: "Electrical Engineering", course: "Electrical Engineering", degree: "BEng", grade: "First Class", year: "2017" },

@@ -97,14 +97,14 @@
   </svg>`;
 
   /* Small product mockups used inside bento cards */
-  const mockClaim = (I) => `<div class="mk mk-claim"><div class="mk-h">${I("search", "sm")}<span>Ifedubem Ezike · Covenant University · 2019</span></div>
-    <div class="mk-res"><span class="mk-av">${I("grad", "sm")}</span><span><b>EZIKE IFEDUBEM</b><small>BSc Industrial Mathematics</small></span><em class="ok">Match</em></div>
-    <div class="mk-res dim"><span class="mk-av">${I("grad", "sm")}</span><span><b>EZIKE IFEDUBEM C.</b><small>BSc Computer Science</small></span></div>
+  const mockClaim = (I) => `<div class="mk mk-claim"><div class="mk-h">${I("search", "sm")}<span>Tobenna Nwosu · University of Benin · 2018</span></div>
+    <div class="mk-res"><span class="mk-av">${I("grad", "sm")}</span><span><b>NWOSU TOBENNA</b><small>BSc Computer Science</small></span><em class="ok">Match</em></div>
+    <div class="mk-res dim"><span class="mk-av">${I("grad", "sm")}</span><span><b>NWOSU TOBENNA K.</b><small>BSc Physics</small></span></div>
     <div class="mk-btn">Claim credential</div></div>`;
-  const mockSlip = (I) => `<div class="mk mk-slip"><div class="mk-band"><img src="assets/waec.webp" alt=""><b>WAEC · SSCE MAY/JUNE 2014</b></div>${[["English Language", "B3"], ["Mathematics", "A1"], ["Physics", "B2"], ["Economics", "A1"]].map(([s, g]) => `<div class="mk-row"><span>${s}</span><b>${g}</b></div>`).join("")}<div class="mk-stamp">${I("checkCircle", "sm")} Verified result</div></div>`;
+  const mockSlip = (I) => `<div class="mk mk-slip"><div class="mk-band"><img src="assets/waec.webp" alt=""><b>WAEC · SSCE MAY/JUNE 2012</b></div>${[["English Language", "B3"], ["Mathematics", "A1"], ["Physics", "B2"], ["Economics", "A1"]].map(([s, g]) => `<div class="mk-row"><span>${s}</span><b>${g}</b></div>`).join("")}<div class="mk-stamp">${I("checkCircle", "sm")} Verified result</div></div>`;
   const mockShare = (I) => `<div class="mk mk-share"><div class="mk-url">${I("lock", "sm")}<span>credenza.akowe.app/share/7Kq2xd</span><em>Copy</em></div><div class="mk-kv"><span>Expires</span><b>In 7 days</b></div><div class="mk-kv"><span>Access</span><b>View and verify</b></div><div class="mk-kv"><span>Views</span><b>3</b></div></div>`;
   const mockNin = (I) => `<div class="mk mk-nin"><div class="mk-field"><small>NIN</small><b>•••• ••• 4821</b></div><div class="mk-meter"><i></i></div><div class="mk-kv"><span>Name match</span><b class="g">92%</b></div><div class="mk-stamp">${I("fingerprint", "sm")} Identity verified</div></div>`;
-  const mockResume = () => `<div class="mk mk-cv"><b>IFEDUBEM EZIKE</b><small>Lead Product Designer · Lagos</small><i style="width:90%"></i><i style="width:70%"></i><h6>EDUCATION</h6><i style="width:80%"></i><i style="width:55%"></i><h6>EXPERIENCE</h6><i style="width:85%"></i><i style="width:65%"></i><i style="width:75%"></i></div>`;
+  const mockResume = () => `<div class="mk mk-cv"><b>TOBENNA NWOSU</b><small>Software Engineer · Abuja</small><i style="width:90%"></i><i style="width:70%"></i><h6>EDUCATION</h6><i style="width:80%"></i><i style="width:55%"></i><h6>EXPERIENCE</h6><i style="width:85%"></i><i style="width:65%"></i><i style="width:75%"></i></div>`;
 
   function render() {
     const { I, esc, S } = H();
@@ -209,8 +209,8 @@
         <div class="s-trust">${TRUST.map((b) => `<div class="st-item">${b.logo ? `<img src="${b.logo}" alt="${esc(b.t)}">` : `<span class="st-ic">${I(b.ic, "sm")}</span>`}<span><b>${esc(b.t)}</b><small>${esc(b.d)}</small></span></div>`).join("")}</div></div>
       <div class="s-verify reveal-k" id="sVerify" aria-label="Animation: a recipient opens a share link and the credential is verified" role="img">
         <div class="sv-url">${I("lock", "sm")}<span class="typed" data-text="credenza.akowe.app/share/7Kq2xd"></span></div>
-        <div class="sv-card"><div class="sv-top"><span class="mk-av">${I("grad", "sm")}</span><div><b>Bachelor of Science</b><small>Industrial Mathematics · Covenant University</small></div></div>
-          <div class="sv-rows"><span><small>Holder</small>Ifedubem Ezike</span><span><small>Class</small>Second Class Upper</span><span><small>Issued</small>July 2019</span></div>
+        <div class="sv-card"><div class="sv-top"><span class="mk-av">${I("grad", "sm")}</span><div><b>Bachelor of Science</b><small>Computer Science · University of Benin</small></div></div>
+          <div class="sv-rows"><span><small>Holder</small>Tobenna Nwosu</span><span><small>Class</small>Second Class Upper</span><span><small>Issued</small>November 2018</span></div>
           <div class="sv-check"><span class="spin"></span>Checking issuer record</div><div class="sv-ok">${I("shieldCheck", "sm")} Verified by Akowe · issuer signature valid</div></div>
       </div>
     </div></section>
@@ -230,9 +230,9 @@
       </div>
       <div class="cta-art" aria-hidden="true">
         <div class="ca-ring"></div>
-        <div class="ca-card ca-waec"><div class="cw-h"><img src="assets/waec.webp" alt=""><span><b>WAEC SSCE</b><small>May/June 2014</small></span></div>${[["English Language", "B3"], ["Mathematics", "A1"], ["Physics", "B2"]].map(([a, g]) => `<div class="cw-r"><span>${a}</span><b>${g}</b></div>`).join("")}</div>
-        <div class="ca-card ca-degree"><div class="cd-band"><span>${I("grad", "sm")}</span><b>Covenant University</b></div>
-          <div class="cd-body"><small>Bachelor of Science</small><b>Industrial Mathematics</b><div class="cd-kv"><span><small>Holder</small>Ifedubem Ezike</span><span><small>Class</small>Second Class Upper</span></div>
+        <div class="ca-card ca-waec"><div class="cw-h"><img src="assets/waec.webp" alt=""><span><b>WAEC SSCE</b><small>May/June 2012</small></span></div>${[["English Language", "B3"], ["Mathematics", "A1"], ["Physics", "B2"]].map(([a, g]) => `<div class="cw-r"><span>${a}</span><b>${g}</b></div>`).join("")}</div>
+        <div class="ca-card ca-degree"><div class="cd-band"><span>${I("grad", "sm")}</span><b>University of Benin</b></div>
+          <div class="cd-body"><small>Bachelor of Science</small><b>Computer Science</b><div class="cd-kv"><span><small>Holder</small>Tobenna Nwosu</span><span><small>Class</small>Second Class Upper</span></div>
           <div class="cd-foot"><span class="cd-ok">${I("shieldCheck", "sm")} Verified by issuer</span><span class="cd-seal">${I("check", "sm")}</span></div></div></div>
         <div class="ca-chip ca-link">${I("lock", "sm")}<span>credenza.akowe.app/s/7Kq2xd</span><em>Copied</em></div>
         <div class="ca-chip ca-nin">${I("fingerprint", "sm")} NIN matched</div>

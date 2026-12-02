@@ -809,3 +809,15 @@ TYPE: Inter throughout, 300 to 700
 .cd-seal, .hx-cert .seal { color: #fff; }
 .hx-round.cap { color: #fff; }
 .s-foot .kn-row .input::placeholder { color: #8a8a8a; }
+
+/* university website links */
+.s-logos a.lg-item { color: inherit; text-decoration: none; }
+.lg-ext { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: var(--n); opacity: 0; margin-left: -4px; transition: opacity .2s, transform .2s; }
+.s-logos a.lg-item:hover .lg-ext, .s-logos a.lg-item:focus-visible .lg-ext { opacity: 1; transform: translate(2px, -2px); color: #008081; }
+.s-logos a.lg-item:focus-visible { outline: 2px solid #008081; outline-offset: 2px; }
+.k-srow { display: flex; align-items: center; gap: 8px; }
+.k-srow .k-school { flex: 1; min-width: 0; }
+.k-site { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #008081; padding: 6px 8px; border-radius: 8px; white-space: nowrap; transition: background .2s; }
+.k-site:hover { background: var(--soft); }
+.k-site svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 640px) { .k-site { font-size: 0; gap: 0; padding: 8px; } .k-site svg { width: 16px; height: 16px; } }

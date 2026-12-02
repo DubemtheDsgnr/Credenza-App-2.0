@@ -152,7 +152,7 @@
     </section>
 
     <section class="s-logos" aria-label="Institutions you can search on Credenza">
-      ${[N.schools.slice(0, 9), N.schools.slice(9)].map((row, r) => `<div class="lg-row ${r ? "rev" : ""}"><div class="lg-track">${[0, 1].map((dup) => row.map((sc) => `<span class="lg-item" ${dup ? 'aria-hidden="true"' : ""}>${crest(sc)}<span class="lg-name">${esc(sc.name)}</span></span>`).join("")).join("")}</div></div>`).join("")}
+      ${[N.schools.slice(0, 9), N.schools.slice(9)].map((row, r) => `<div class="lg-row ${r ? "rev" : ""}"><div class="lg-track">${[0, 1].map((dup) => row.map((sc) => `<a class="lg-item" href="${sc.url}" target="_blank" rel="noopener" ${dup ? 'aria-hidden="true" tabindex="-1"' : ""} title="Visit the ${esc(sc.name)} website">${crest(sc)}<span class="lg-name">${esc(sc.name)}</span><svg class="lg-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`).join("")).join("")}</div></div>`).join("")}
     </section>
 
     <section class="s-sec s-how" id="s-how"><div class="s-wrap">
@@ -194,7 +194,7 @@
       <div class="k-mapgrid">
         <div class="k-mapwrap reveal-k" id="kMap">${mapSVG()}<div class="k-tip" id="kTip" role="status" aria-live="polite"><span class="kt-badge"></span><div><b></b><small></small></div></div></div>
         <aside class="k-schools reveal-k"><h3>Find your school</h3><p>A selection of the institutions you can search on Credenza. Hover or tap a school to see it on the map.</p>
-          <div class="k-slist">${N.schools.map((s, i) => `<button class="k-school" data-i="${i}"><span class="ks-b" style="background:${s.color}">${esc(s.short)}</span><span><b>${esc(s.name)}</b><small>${esc(s.city)}</small></span></button>`).join("")}</div></aside>
+          <div class="k-slist">${N.schools.map((s, i) => `<div class="k-srow"><button class="k-school" data-i="${i}"><span class="ks-b" style="background:${s.color}">${esc(s.short)}</span><span><b>${esc(s.name)}</b><small>${esc(s.city)}</small></span></button><a class="k-site" href="${s.url}" target="_blank" rel="noopener" aria-label="Visit the ${esc(s.name)} website">${esc(s.url.replace(/^https?:\/\/(www\.)?/, ""))} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>`).join("")}</div></aside>
       </div>
     </div></section>
 

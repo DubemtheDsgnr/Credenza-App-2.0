@@ -25,7 +25,7 @@
   ];
 
   const powered = () => { try { return sessionStorage.getItem("kPowered") === "1"; } catch (e) { return false; } };
-  const crest = (s) => `<span class="lg-crest" style="--c:${s.color}">${s.logo ? `<img src="${s.logo}" alt="" loading="lazy">` : `<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 1 L38 7 V22 C38 33 30 41 20 45 C10 41 2 33 2 22 V7 Z"/><path class="in" d="M20 5 L34 10 V22 C34 31 28 37 20 41 C12 37 6 31 6 22 V10 Z"/></svg><b>${s.short}</b>`}</span>`;
+  const crest = (s) => `<span class="lg-crest" style="--c:${s.color}">${s.logo ? `<img src="${s.logo}" alt="" loading="lazy">` : `<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 1 L38 7 V22 C38 33 30 41 20 45 C10 41 2 33 2 22 V7 Z"/><path class="inner" d="M20 5 L34 10 V22 C34 31 28 37 20 41 C12 37 6 31 6 22 V10 Z"/></svg><b>${s.short}</b>`}</span>`;
 
   function mapSVG() {
     const N = window.NGA;
@@ -290,12 +290,12 @@
 
     /* reveal on scroll */
     const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return; const t = e.target; t.classList.add("in"); io.unobserve(t);
+      if (!e.isIntersecting) return; const t = e.target; t.classList.add("k-in"); io.unobserve(t);
       $$("[data-kcount]", t).forEach(count);
       if (t.id === "kMap") startMap();
       if (t.id === "sVerify") playVerify(t);
     }), { threshold: .15 }) : null;
-    $$(".reveal-k").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
+    $$(".reveal-k").forEach((el) => (io ? io.observe(el) : el.classList.add("k-in")));
 
     /* nav */
     const nav = $("#sNav");

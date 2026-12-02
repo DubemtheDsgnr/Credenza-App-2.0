@@ -161,7 +161,7 @@ TYPE: Inter throughout, 300 to 700
 .lg-crest { --c: var(--p); position: relative; width: 36px; height: 42px; display: grid; place-items: center; flex: none; }
 .lg-crest svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lg-crest svg path { fill: var(--c); }
-.lg-crest svg path.in { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1; }
+.lg-crest svg path.inner { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1; }
 .lg-crest b { position: relative; color: #fff; font-size: 10px; font-weight: 700; margin-top: -2px; }
 .lg-crest img { width: 40px; height: 40px; object-fit: contain; }
 
@@ -214,7 +214,7 @@ TYPE: Inter throughout, 300 to 700
 .mk-kv { display: flex; justify-content: space-between; padding: 6px 2px; border-bottom: 1px solid #eef3f3; } .mk-kv:last-child { border: 0; } .mk-kv span { color: var(--n); } .mk-kv b.g { color: var(--ok); }
 .mk-field { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; } .mk-field small { display: block; color: var(--n); font-size: 11px; } .mk-field b { letter-spacing: .08em; }
 .mk-meter { height: 6px; border-radius: 99px; background: #e9f1f1; overflow: hidden; } .mk-meter i { display: block; height: 100%; width: 92%; background: linear-gradient(90deg, var(--p), var(--ok)); border-radius: inherit; transform-origin: left; }
-.s-card.in .mk-meter i { animation: sGrow 1.4s cubic-bezier(.2, .7, .2, 1) both .4s; }
+.s-card.k-in .mk-meter i { animation: sGrow 1.4s cubic-bezier(.2, .7, .2, 1) both .4s; }
 .mk-cv { gap: 6px; } .mk-cv b { font-size: 14px; letter-spacing: .04em; } .mk-cv small { color: var(--n); margin-top: -4px; }
 .mk-cv h6 { margin: 8px 0 0; font-size: 10px; letter-spacing: .12em; color: var(--sec); }
 .mk-cv i { display: block; height: 7px; border-radius: 4px; background: #e9f1f1; }
@@ -357,7 +357,7 @@ TYPE: Inter throughout, 300 to 700
 
 /* reveal and keyframes */
 .reveal-k { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
-.reveal-k.in { opacity: 1; transform: none; }
+.reveal-k.k-in { opacity: 1; transform: none; }
 @keyframes sUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes sRise { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
 @keyframes sPhone1 { from { opacity: 0; transform: translateY(80px) rotate(10deg); } to { opacity: 1; transform: rotate(4deg); } }

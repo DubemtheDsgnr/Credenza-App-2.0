@@ -153,7 +153,6 @@
     </section>
 
     <section class="s-logos" aria-label="Institutions you can search on Credenza">
-      <p class="s-logos-h">Search records from <b>${inst}+ institutions</b> across Nigeria, including</p>
       ${[N.schools.slice(0, 9), N.schools.slice(9)].map((row, r) => `<div class="lg-row ${r ? "rev" : ""}"><div class="lg-track">${[0, 1].map((dup) => row.map((sc) => `<span class="lg-item" ${dup ? 'aria-hidden="true"' : ""}>${crest(sc)}<span class="lg-name">${esc(sc.name)}</span></span>`).join("")).join("")}</div></div>`).join("")}
     </section>
 

@@ -111,7 +111,6 @@
     const st = S();
     const go = st.session ? "dashboard" : "signup";
     const N = window.NGA || { schools: [] };
-    const inst = (window.CREDENZA_INSTITUTIONS || []).length;
     return `<div class="s">
     <a class="s-banner" href="#waec">${I("sparkle", "sm")} WAEC results can now be verified and stored in your wallet. <span>Learn more ${I("arrowR", "sm")}</span></a>
     <header class="s-nav" id="sNav"><div class="s-wrap s-nav-in">
@@ -194,7 +193,7 @@
       <div class="s-phead reveal-k"><p class="s-eyebrow light">Schools on Credenza</p><h2 class="s-h2 light">Making every Nigerian credential verifiable.</h2><a class="s-btn white" href="#${st.session ? "claim" : "signup"}">Search for your record ${I("right", "sm")}</a></div>
       <div class="k-mapgrid">
         <div class="k-mapwrap reveal-k" id="kMap">${mapSVG()}<div class="k-tip" id="kTip" role="status" aria-live="polite"><span class="kt-badge"></span><div><b></b><small></small></div></div></div>
-        <aside class="k-schools reveal-k"><h3>Find your school</h3><p>A selection of the ${inst}+ institutions you can search on Credenza. Hover or tap a school to see it on the map.</p>
+        <aside class="k-schools reveal-k"><h3>Find your school</h3><p>A selection of the institutions you can search on Credenza. Hover or tap a school to see it on the map.</p>
           <div class="k-slist">${N.schools.map((s, i) => `<button class="k-school" data-i="${i}"><span class="ks-b" style="background:${s.color}">${esc(s.short)}</span><span><b>${esc(s.name)}</b><small>${esc(s.city)}</small></span></button>`).join("")}</div></aside>
       </div>
     </div></section>
@@ -202,7 +201,7 @@
     <section class="s-sec s-burst-sec"><div class="s-wrap">
       <h2 class="s-h2 reveal-k"><span class="dark">Built for every stage of the academic journey.</span> <span class="tone">From secondary school results to postgraduate degrees, one record that follows you.</span></h2>
       <div class="s-aud">${[["grad", "Graduates and job seekers", "Keep every certificate in one verified wallet and apply with proof employers can check.", "Create your wallet", `#${go}`], ["school", "Schools and institutions", "Digitise archived graduation lists and stop answering verification requests by hand.", "Join the Database Program", `#${st.session ? "claim-database-program" : "signup"}`], ["brief", "Employers and admissions", "Open a share link and see the record and its verification status in seconds.", "How verification works", "#s-security"]].map(([ic, t, d, c, h]) => `<a class="s-audc reveal-k" href="${h}" ${h.startsWith("#s-") ? "data-scroll" : ""}><span class="sa-ic">${I(ic)}</span><b>${t}</b><p>${d}</p><span class="sa-go">${c} ${I("right", "sm")}</span></a>`).join("")}</div>
-      <div class="s-stats reveal-k">${[[`${inst}+`, "Institutions in directory search"], [`${N.schools.length}`, "Featured institutions on the map"], ["3", "Credential types: degrees, WAEC, certificates"], ["1 link", "To share and verify a record"]].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join("")}</div>
+      <div class="s-stats reveal-k">${[[`${N.schools.length}`, "Featured institutions on the map"], ["3", "Credential types: degrees, WAEC, certificates"], ["1 link", "To share and verify a record"]].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join("")}</div>
     </div></section>
 
     <section class="s-sec s-security" id="s-security"><div class="s-wrap s-secgrid">

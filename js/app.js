@@ -325,7 +325,7 @@
     return `<div class="cards">${list.map(credCard).join("")}</div>`;
   }
   const credCard = (c) => `<div class="ccard" data-go="cert-${c.id}" tabindex="0" role="link" aria-label="${esc(c.name)}">
-    <span class="badge solid src" style="background:${c.provider === "akowe" ? "#22c55e" : c.provider === "waec" ? "#7c3aed" : "#0ea5e9"}">${I("file", "sm")}</span>
+    <span class="badge solid src" style="background:${c.provider === "akowe" ? "#008081" : c.provider === "waec" ? "#7c3aed" : "#0ea5e9"}">${I("file", "sm")}</span>
     <button class="icon-btn kebab" data-action="cred-menu" data-id="${c.id}" aria-label="Options for ${esc(c.name)}">${I("dots")}</button>
     <div class="thumb" style="margin-top:28px">${c.provider === "upload" && c.image ? `<img src="${esc(c.image)}" alt="" style="width:100%;height:100%;object-fit:cover">` : c.provider === "akowe" ? `<div class="mini-cert">${certPaper(c)}</div>` : c.provider === "waec" ? ILLO.slip() : ILLO.empty("cards")}</div>
     <b>${esc(c.name)}</b><div class="meta"><span class="badge">Issued:</span>${ordDate(c.issued)} ${statusBadge(c.status)}</div></div>`;
@@ -927,7 +927,7 @@
     "gitex-again": () => { T.gitex = null; render(); },
   };
   function folderModal(f) {
-    const colors = ["#008081", "#7c3aed", "#0ea5e9", "#f59e0b", "#ef4444", "#16a34a"];
+    const colors = ["#008081", "#7c3aed", "#0ea5e9", "#f59e0b", "#ef4444", "#008081"];
     modal(`${mHead("folder", f ? "Edit folder" : "Create folder")}<form class="stack" data-form="folder" ${f ? `data-id="${f.id}"` : ""} novalidate>${fld("Folder name", inp("name", "e.g. Transcripts", f?.name || ""), true, "name")}${fld("Description", inp("description", "Optional", f?.description || ""))}
       <div class="field"><span class="label">Colour</span><div class="row">${colors.map((c, i) => `<label style="cursor:pointer"><input type="radio" name="color" value="${c}" ${(f ? f.color === c : i === 0) ? "checked" : ""} class="sr"><span style="display:block;width:28px;height:28px;border-radius:50%;background:${c};border:3px solid #fff;box-shadow:0 0 0 1px var(--line)" class="sw"></span></label>`).join("")}</div></div>
       <div class="foot"><button type="button" class="btn ghost" data-action="close-modal">Cancel</button><button class="btn" type="submit">${f ? "Save" : "Create Folder"}</button></div></form>`);

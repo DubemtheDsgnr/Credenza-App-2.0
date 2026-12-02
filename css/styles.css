@@ -19,8 +19,8 @@ LAYOUT: deep teal sidebar plus white top bar; content to 1100px; website in a 12
   --line-2: #f1f5f9;
   --bg: #f6f8fa;
   --card: #ffffff;
-  --green: #15803d;
-  --green-50: #ecfdf3;
+  --green: #008081;
+  --green-50: #e3f2f2;
   --amber: #b45309;
   --amber-50: #fffbeb;
   --red: #dc2626;
@@ -666,7 +666,7 @@ input[type="file"]::file-selector-button { border: 1px solid var(--line); border
 .glow.g2 { width: 420px; height: 420px; background: radial-gradient(circle, #dbeafe 0%, transparent 70%); left: -160px; bottom: -160px; animation-delay: -8s; }
 .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(0, 128, 129, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 128, 129, .06) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 65%); mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 65%); pointer-events: none; }
 .pill-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--teal-dd); background: #fff; border: 1px solid var(--teal-100); border-radius: 999px; padding: 6px 14px 6px 10px; box-shadow: var(--sh); animation: enter .5s ease both; }
-.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; animation: pulse 2s infinite; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #008081; animation: pulse 2s infinite; }
 .x-hero h1 .ln { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
 .x-hero h1 .ln > span { display: inline-block; animation: lineUp .8s cubic-bezier(.2, .7, .2, 1) both; }
 .x-hero h1 .ln:nth-child(2) > span { animation-delay: .08s; } .x-hero h1 .ln:nth-child(3) > span { animation-delay: .16s; } .x-hero h1 .ln:nth-child(4) > span { animation-delay: .24s; }

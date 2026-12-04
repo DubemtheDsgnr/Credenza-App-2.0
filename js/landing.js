@@ -126,12 +126,12 @@
       <div class="h-aura" aria-hidden="true"><i></i><i></i><i></i></div>
       ${powered() ? "" : `<div class="k-gate" id="kGate"><div class="kg-in">
           <span class="kg-brand">Akowe Credenza</span>
-          <button class="kg-power" id="kPower" aria-label="Power on and verify credentials">
+          <button class="kg-power" id="kPower" aria-label="Power on and claim your credentials">
             <svg class="kg-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="kg-track"/><circle cx="60" cy="60" r="54" class="kg-prog" pathLength="1"/></svg>
             <svg class="kg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></svg>
             <svg class="kg-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
           </button>
-          <p class="kg-title" id="kGateTitle">Tap the power button<br>to verify credentials</p>
+          <p class="kg-title" id="kGateTitle">Tap the power button<br>to claim your credentials</p>
           <p class="kg-status" id="kGateStatus" role="status" aria-live="polite">Press to begin</p>
           <div class="kg-load" aria-hidden="true"><div class="kg-bar"><i id="kGateBar"></i></div><span id="kGatePct">0%</span></div>
           <button class="kg-skip" data-kskip>Skip intro</button></div></div>`}

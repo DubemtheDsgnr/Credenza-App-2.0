@@ -132,6 +132,7 @@
           </button>
           <p class="kg-title" id="kGateTitle">Tap the power button<br>to verify credentials</p>
           <p class="kg-status" id="kGateStatus" role="status" aria-live="polite">Press to begin</p>
+          <div class="kg-load" aria-hidden="true"><div class="kg-bar"><i id="kGateBar"></i></div><span id="kGatePct">0%</span></div>
           <button class="kg-skip" data-kskip>Skip intro</button></div></div>`}
       <div class="hx-in" id="hxIn">
         <div class="hx-decor" aria-hidden="true">
@@ -321,14 +322,19 @@
     const powerOn = (instant) => {
       if (!heroEl || heroEl.classList.contains("on")) return;
       try { sessionStorage.setItem("kPowered", "1"); } catch (e) {}
-      const finish = () => { heroEl.classList.add("on"); heroEl.classList.remove("booting"); heroCounts(); timers.push(setTimeout(() => gate && gate.remove(), 1100)); };
+      const finish = () => { heroEl.classList.add("on"); heroEl.classList.remove("booting"); document.documentElement.classList.remove("gate-lock"); heroCounts(); timers.push(setTimeout(() => gate && gate.remove(), 1100)); };
       if (instant || reduce) { finish(); return; }
       heroEl.classList.add("booting");
+      const bar = $("#kGateBar"), pct = $("#kGatePct"), t0 = performance.now(), D = 2100;
+      const fill = (t) => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); if (bar) bar.style.transform = `scaleX(${e})`; if (pct) pct.textContent = Math.round(e * 100) + "%"; if (k < 1 && heroEl.classList.contains("booting")) requestAnimationFrame(fill); };
+      requestAnimationFrame(fill);
       const stEl = $("#kGateStatus"), ttl = $("#kGateTitle");
       ["Connecting to the Akowe directory", "Checking issuer signatures", "Credentials verified"].forEach((t, i) => timers.push(setTimeout(() => { if (stEl) stEl.textContent = t; if (i === 2) { heroEl.classList.add("verified"); if (ttl) ttl.textContent = "Welcome to Credenza"; } }, 250 + i * 650)));
       timers.push(setTimeout(finish, 2300));
     };
     if (gate) {
+      document.documentElement.classList.add("gate-lock"); scrollTo(0, 0);
+      offs.push(() => document.documentElement.classList.remove("gate-lock"));
       on($("#kPower"), "click", () => powerOn(false));
       on(gate, "click", (e) => { if (e.target.closest("[data-kskip]")) powerOn(true); });
       timers.push(setTimeout(() => { const b = $("#kPower"); if (b && scrollY < 50) b.focus({ preventScroll: true }); }, 400));

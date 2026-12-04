@@ -211,16 +211,29 @@
 
 
   /* ---------------- auth ---------------- */
-  route("login", { title: "Sign in", guest: true }, () => authPage(`
+  /* Sign in and sign up are not open yet: both show a development notice. The working demo forms stay at #demo-login and #demo-signup. */
+  const devPage = (what) => `<main class="devp" id="main"><div class="devp-in">
+    <a href="#home" class="devp-logo"><img src="assets/logo.png" alt="Akowe Credenza"></a>
+    <div class="devp-art" aria-hidden="true"><span class="dv-ring"></span><span class="dv-ring dv-r2"></span><span class="dv-core">${I("gear")}</span></div>
+    <p class="devp-kick"><span class="kd"></span> ${what}</p>
+    <h1>Development in progress</h1>
+    <p class="devp-sub">We are putting the finishing touches on accounts. Check back soon to create your wallet and sign in.</p>
+    <div class="devp-bar" aria-hidden="true"><i></i></div>
+    <a class="s-btn lg" href="#home">${I("left", "sm")} Back to home</a>
+  </div></main>`;
+  route("login", { title: "Sign in" }, () => devPage("Sign in"));
+  route("signup", { title: "Sign up" }, () => devPage("Sign up"));
+
+  route("demo-login", { title: "Sign in", guest: true }, () => authPage(`
     <form class="card" data-form="login" novalidate><h1>Sign in</h1>
       <div class="demo-tip">${S.user.email === "demo@credenza.app" ? `Demo account: <b>demo@credenza.app</b> with password <b>Credenza123!</b>` : `Sign in as <b>${esc(S.user.email)}</b> with the password you created.`}</div>
       ${fld("Email", inp("email", "e.g Email", "", "email", 'autocomplete="email" required'), true, "email")}
       ${fld("Password", pw("password", "*************"), true, "password")}
       <div class="err" data-err="form"></div>
       <button class="btn block lg" type="submit">Sign in</button></form>
-    <div class="foot"><a href="#forgot-password">Forgot your password?</a><span>Don't have an account? <a href="#signup">Sign up</a></span></div>`));
+    <div class="foot"><a href="#forgot-password">Forgot your password?</a><span>Don't have an account? <a href="#demo-signup">Sign up</a></span></div>`));
 
-  route("signup", { title: "Sign up", guest: true }, () => authPage(`
+  route("demo-signup", { title: "Sign up", guest: true }, () => authPage(`
     <form class="card" data-form="signup" novalidate><h1>Create account</h1><p class="hint" style="margin-top:-8px">Free to create. No payment details required.</p>
       ${fld("First Name", inp("firstName", "e.g. John", "", "text", 'autocomplete="given-name"'), true, "firstName")}
       ${fld("Middle Name", inp("middleName", "", "", "text", 'autocomplete="additional-name"'))}
@@ -231,7 +244,7 @@
       ${fld("Confirm Password", pw("confirm", "", "new-password"), true, "confirm")}
       <label class="check"><input type="checkbox" name="agree" data-enable="#signupBtn"> <span>I agree to the <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a></span></label>
       <button class="btn block lg" id="signupBtn" type="submit" disabled>Create account</button></form>
-    <div class="foot"><span>Already have an account? <a href="#login">Sign in</a></span></div>`, "signup"));
+    <div class="foot"><span>Already have an account? <a href="#demo-login">Sign in</a></span></div>`, "signup"));
 
   route("verify-otp", { title: "Verify email" }, () => {
     const em = S.pendingSignup?.email || S.user.email;
@@ -248,7 +261,7 @@
     <form class="card" data-form="forgot" novalidate><h1>Forgot Password</h1><p class="hint" style="font-size:15px">Enter your email and we'll send you a link to reset your password.</p>
       ${fld("Email", inp("email", "e.g Email", "", "email", 'autocomplete="email"'), true, "email")}
       <button class="btn block" type="submit">Send Reset Link</button></form>
-    <div class="foot"><a href="#login">Back to login</a></div>`, "forgot"));
+    <div class="foot"><a href="#demo-login">Back to login</a></div>`, "forgot"));
 
   route("reset-password", { title: "Reset password" }, () => authPage(`
     <form class="card" data-form="reset" novalidate><h1>Reset Password</h1>
@@ -723,11 +736,11 @@
         const p = S.pendingSignup; Object.assign(S.user, { firstName: p.firstName, middleName: p.middleName, lastName: p.lastName, email: p.email, password: p.password, country: p.country, ninVerified: false });
         Object.assign(S.career.general, { firstName: p.firstName, middleName: p.middleName, lastName: p.lastName, email: p.email });
         S.credentials.forEach((c) => { if (c.provider === "akowe") c.holder = `${p.firstName} ${p.lastName}`; });
-        S.pendingSignup = null; save(); toast("Email verified", "Sign in to open your wallet."); party(120); go("login");
+        S.pendingSignup = null; save(); toast("Email verified", "Sign in to open your wallet."); party(120); go("demo-login");
       } else { toast("Email verified"); go(S.session ? "dashboard" : "login"); }
     },
     forgot(f) { const d = formData(f); clearErrs(f); if (!emailOk(d.email)) { setErr(f, "email", "Enter a valid email address"); return; } toast("Reset link sent", `If ${d.email} has an account, a link is on its way. This demo opens the reset page next.`); go("reset-password"); },
-    reset(f) { const d = formData(f); clearErrs(f); if (!pwOk(d.password)) { setErr(f, "password", "Use 8+ characters with a number and a symbol"); return; } if (d.password !== d.confirm) { setErr(f, "confirm", "Passwords don't match"); return; } S.user.password = d.password; save(); toast("Password updated", "Sign in with your new password."); go("login"); },
+    reset(f) { const d = formData(f); clearErrs(f); if (!pwOk(d.password)) { setErr(f, "password", "Use 8+ characters with a number and a symbol"); return; } if (d.password !== d.confirm) { setErr(f, "confirm", "Passwords don't match"); return; } S.user.password = d.password; save(); toast("Password updated", "Sign in with your new password."); go("demo-login"); },
     claim(f) {
       const d = formData(f); clearErrs(f); let ok = true;
       if (!d.nameChanged) { setErr(f, "nameChanged", "Select an option"); ok = false; }
@@ -828,7 +841,7 @@
     back: () => history.back(),
     burger: () => document.body.classList.toggle("nav-open"),
     avatar: (el) => { const m = $("#avatarMenu"); m.classList.toggle("open"); },
-    logout: () => { S.session = null; save(); toast("Signed out"); go("login"); },
+    logout: () => { S.session = null; save(); toast("Signed out"); go("home"); },
     "reset-demo": () => { modal(`${mHead("refresh", "Reset demo data?")}<p class="hint">This clears everything you changed in this browser and restores the sample account.</p><div class="foot"><button class="btn ghost" data-action="close-modal">Cancel</button><button class="btn danger" data-action="reset-confirm">Reset</button></div>`); },
     "reset-confirm": () => { closeModal(); S = window.CREDENZA_SEED(); S.session = { at: new Date().toISOString() }; save(); toast("Demo reset"); go("dashboard"); },
     "toggle-pw": (el) => { const i = el.parentElement.querySelector("input"); const show = i.type === "password"; i.type = show ? "text" : "password"; el.innerHTML = I(show ? "eyeOff" : "eye"); el.setAttribute("aria-label", show ? "Hide password" : "Show password"); },

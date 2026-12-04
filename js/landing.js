@@ -24,7 +24,8 @@
     ["Who can see my credentials?", "Only you, unless you create a share link or make your career profile public. Share links can expire and your profile can be made private at any time."],
   ];
 
-  const powered = () => { try { return sessionStorage.getItem("kPowered") === "1"; } catch (e) { return false; } };
+  /* the intro plays on every full page load (including reloads); moving around inside the site does not replay it */
+  const powered = () => window.__kPowered === true;
   const crest = (s) => `<span class="lg-crest" style="--c:${s.color}">${s.logo ? `<img src="${s.logo}" alt="" loading="lazy">` : `<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 1 L38 7 V22 C38 33 30 41 20 45 C10 41 2 33 2 22 V7 Z"/><path class="inner" d="M20 5 L34 10 V22 C34 31 28 37 20 41 C12 37 6 31 6 22 V10 Z"/></svg><b>${s.short}</b>`}</span>`;
 
   function mapSVG() {
@@ -244,8 +245,7 @@
       <form class="s-news" id="kNews" novalidate><div><b>Get product updates</b><small>New features and WAEC service news, once a month at most.</small></div><div class="kn-row"><input class="input" type="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email"><button class="s-btn mint" type="submit">Subscribe</button></div><p class="kn-msg" role="status" aria-live="polite"></p></form>
       <div class="sf-top"><div><img src="assets/logo.png" alt="Akowe Credenza" class="sf-logo"><p>Part of the Akowe platform for credentialing and digital identity. Credenza adheres to NDPR standards for data security and privacy.</p></div>
         <div><b>Products</b><a href="#${go}">Credential wallet</a><a href="#${st.session ? "claim" : "signup"}">Claim a credential</a><a href="#waec">WAEC services</a><a href="#${st.session ? "resumes" : "signup"}">Resume builder</a></div>
-        <div><b>Company</b><a href="#s-schools" data-scroll>Schools</a><a href="#s-app" data-scroll>Mobile app</a><a href="#gitex">GITEX Nigeria</a></div>
-        <div><b>Support</b><a href="#s-faq" data-scroll>FAQ</a><a href="#waec-certificate">WAEC certificate</a><a href="mailto:dpo@akowe.app">dpo@akowe.app</a></div>
+        <div><b>Support</b><a href="#s-faq" data-scroll>FAQ</a></div>
         <div><b>Legal</b><a href="#terms">Terms and conditions</a><a href="#privacy">Privacy policy</a></div></div>
       <div class="sf-bot"><span>© ${new Date().getFullYear()} Credenza. All rights reserved.</span><span>An Akowe product</span></div>
     </div></footer>
@@ -321,7 +321,7 @@
     const heroCounts = () => $$("#kHero [data-kcount]").forEach(count);
     const powerOn = (instant) => {
       if (!heroEl || heroEl.classList.contains("on")) return;
-      try { sessionStorage.setItem("kPowered", "1"); } catch (e) {}
+      window.__kPowered = true;
       const finish = () => { heroEl.classList.add("on"); heroEl.classList.remove("booting"); document.documentElement.classList.remove("gate-lock"); heroCounts(); timers.push(setTimeout(() => gate && gate.remove(), 1100)); };
       if (instant || reduce) { finish(); return; }
       heroEl.classList.add("booting");
